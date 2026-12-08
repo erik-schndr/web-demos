@@ -76,22 +76,22 @@
 
   <main id="top">
     <!-- =========================================================
-         INTERAKTIVE 3D-WEBGL SCROLL-EXPERIENCE (60 FPS MOBILE + DESKTOP)
+         FOTOREALISTISCHE KINO-SCROLL-EXPERIENCE (91 WEBP-FRAMES, 60 FPS)
          ========================================================= -->
-    <section class="harbor-stage" id="harborStage" aria-label="Interaktive 3D-Hafenführung">
+    <section class="harbor-stage" id="harborStage" data-frame-count="91" data-frames-base="./assets/frames/frame_" aria-label="Interaktive Hafen-Kamerafahrt">
       <div class="harbor-sticky">
         <img src="./assets/hero-port.jpg" alt="" class="harbor-fallback" aria-hidden="true">
-        <canvas id="harborCanvas" aria-label="Interaktive 3D-Darstellung eines Hafenterminals mit Kran, Exportkiste und Frachtschiff"></canvas>
+        <canvas id="harborCanvas" aria-label="Scroll-gesteuerte fotorealistische Kamerafahrt entlang eines Seehafenterminals"></canvas>
         <div class="harbor-vignette" aria-hidden="true"></div>
 
         <div class="harbor-hud">
           <!-- Obere Telemetrie & direkte Kapitel-Steuerung -->
           <div class="wrap hud-top">
             <div class="hud-telemetry mono">
-              <span>LIVE 3D // <strong id="hudPhase">01 // HAFEN-TERMINAL</strong></span>
-              <span>KAMERA-SPLINE: <strong id="hudSplinePct">000%</strong></span>
+              <span>TERMINAL-ANSICHT // <strong id="hudPhase">01 // HAFEN-TERMINAL</strong></span>
+              <span>FRAME: <strong id="hudSplinePct">001 / 091</strong></span>
             </div>
-            <div class="hud-chapters" aria-label="3D-Kapitel direkt anspringen">
+            <div class="hud-chapters" aria-label="Kapitel direkt anspringen">
               <button type="button" class="hud-chapter-btn is-active" title="Hafen-Terminal">01</button>
               <button type="button" class="hud-chapter-btn" title="Exportverpackung">02</button>
               <button type="button" class="hud-chapter-btn" title="Stauerei &amp; Schwergut">03</button>
@@ -99,7 +99,7 @@
             </div>
           </div>
 
-          <!-- Kapitel-Einblendungen synchron zur 3D-Kamera -->
+          <!-- Kapitel-Einblendungen synchron zur Kamerafahrt -->
           <div class="wrap">
             <div class="stage-panels">
               <!-- Kapitel 01: Hero -->
@@ -110,7 +110,7 @@
                   <span class="text-signal">SICHERN.</span>
                 </h1>
                 <p class="stage-hero-sub">
-                  Scrollen Sie durch unser interaktives 3D-Hafenterminal: Von der maßgefertigten ISPM-15-Exportkiste bis zum Schwerlast-Umschlag an Bord.
+                  Scrollen Sie entlang der Kaikante: Fachbetrieb für seemäßige Exportverpackung, Schwer- und Projektgut-Stauerei sowie zertifizierte Ladungssicherung an der Ostseeküste.
                 </p>
                 <div class="stage-hero-actions">
                   <a href="./kontakt.html" class="cta-rect cta-rect--signal">Projekt anfragen &nearr;</a>
@@ -118,7 +118,7 @@
                 </div>
               </div>
 
-              <!-- Kapitel 02: Explodierende Exportkiste -->
+              <!-- Kapitel 02 -->
               <div class="stage-panel">
                 <div class="stage-card">
                   <span class="stage-card__kicker mono">01 // SEEMÄSSIGE VERPACKUNG</span>
@@ -133,7 +133,7 @@
                 </div>
               </div>
 
-              <!-- Kapitel 03: Hafenkran senkt Offshore-Monopile -->
+              <!-- Kapitel 03 -->
               <div class="stage-panel">
                 <div class="stage-card">
                   <span class="stage-card__kicker mono">02 // STAUEREI &amp; SCHWERGUT</span>
@@ -148,7 +148,7 @@
                 </div>
               </div>
 
-              <!-- Kapitel 04: Seafastening / Lashing Vectors -->
+              <!-- Kapitel 04 -->
               <div class="stage-panel">
                 <div class="stage-card">
                   <span class="stage-card__kicker mono">03 // LADUNGSSICHERUNG &amp; SEAFASTENING</span>
@@ -165,8 +165,8 @@
             </div>
 
             <div class="scroll-indicator mono">
-              <span>WEITERSCROLLEN FÜR 3D-KAMERAFAHRT &darr;</span>
-              <span>ECHTZEIT-WEBGL &middot; 100% LOKAL</span>
+              <span>WEITERSCROLLEN FÜR KAMERAFAHRT &darr;</span>
+              <span>SYMBOLMATERIAL &middot; 60 FPS SCROLL-CANVAS</span>
             </div>
           </div>
         </div>
@@ -344,7 +344,7 @@
         </nav>
       </div>
       <div class="footer__bottom mono">
-        <span>ENTWURF: ERIK SCHNEIDER &middot; LOKALE FOUNDRY-SCHRIFTEN &amp; THREE.JS</span>
+        <span>ENTWURF: ERIK SCHNEIDER &middot; LOKALE FOUNDRY-SCHRIFTEN &amp; SCROLL-CANVAS</span>
         <button type="button" class="footer-info-btn mono" id="footerInfoBtn">HINWEISE ZUM ENTWURF</button>
       </div>
       <div class="footer__disclosure" id="footerDisclosure" hidden>
@@ -363,7 +363,7 @@
 
   <script src="./assets/vendor/gsap.min.js"></script>
   <script src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script type="module" src="./harbor3d.js"></script>
+  <script src="./harborScroll.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
