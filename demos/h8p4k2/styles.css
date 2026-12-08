@@ -743,13 +743,19 @@ textarea {
   overflow: hidden;
   border-block: 1px solid var(--ink);
   padding-block: 0.85rem;
+  display: flex;
+  user-select: none;
 }
 
 .marquee__track {
   display: flex;
-  width: max-content;
+  flex-shrink: 0;
+  align-items: center;
   gap: 2.5rem;
-  animation: marqueeScroll 28s linear infinite;
+  padding-right: 2.5rem;
+  min-width: 100%;
+  animation: marqueeScroll 24s linear infinite;
+  will-change: transform;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.95rem;
@@ -757,9 +763,13 @@ textarea {
   text-transform: uppercase;
 }
 
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
 @keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
 }
 
 /* =========================================================
@@ -1836,6 +1846,6 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
-    animation: none;
+    animation-duration: 55s;
   }
 }
