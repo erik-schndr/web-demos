@@ -4,39 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="description" content="Unverbindlicher Design-Entwurf im Schweizer Industrie-Editorial-Stil für einen Hafenlogistik-, Stauerei- und Verpackungsbetrieb.">
-  <title>Entwurf — Hafenlogistik, Stauerei &amp; Verpackung</title>
+  <meta name="description" content="Interaktiver 3D-Design-Entwurf für einen modernen Hafenlogistik-, Stauerei- und Verpackungsbetrieb.">
+  <title>[IHR HAFENBETRIEB] — Interaktiver 3D-Entwurf</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Feine Scroll-Fortschrittslinie -->
+  <!-- Cinematic Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top mono">
+      <span>[IHR HAFENBETRIEB] // 3D TERMINAL-VORSCHAU</span>
+      <span>OSTSEEKÜSTE &middot; 54&deg;08&prime;N</span>
+    </div>
+    <div class="preloader__center">
+      <p class="preloader__title">VERPACKEN.<br>STAUEN.<br><span class="text-signal">SICHERN.</span></p>
+      <div class="preloader__bar"><div class="preloader__fill" id="preloaderFill"></div></div>
+    </div>
+    <div class="preloader__bottom mono">
+      <span>UNVERBINDLICHER ENTWURF &middot; ERIK SCHNEIDER</span>
+      <span class="preloader__pct" id="preloaderPct">000%</span>
+    </div>
+  </div>
+
+  <!-- Seitenwechsel-Vorhang -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
   <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
 
-  <!-- Dezente Entwurfs-Leiste (Rechtssicherheit & Transparenz) -->
+  <!-- Dezenter Entwurf-Hinweis -->
   <div class="demo-strip" id="demoStrip" role="region" aria-label="Hinweis zum Entwurf">
     <div class="wrap demo-strip__inner">
       <p class="mono">
         <span class="signal-dot" aria-hidden="true"></span>
-        ENTWURF // UNVERBINDLICHE VORSCHAU &middot; BEISPIELTEXTE &amp; SYMBOLBILDER &middot; ERIK SCHNEIDER
+        ENTWURF // 3D-VORSCHAU &middot; BEISPIELTEXTE &amp; SYMBOLBILDER &middot; ERIK SCHNEIDER
       </p>
-      <button type="button" class="demo-strip__close mono" id="closeDemoStrip" aria-label="Hinweis ausblenden">[SCHLIESSEN &times;]</button>
+      <button type="button" class="demo-strip__close mono" id="closeDemoStrip">[SCHLIESSEN &times;]</button>
     </div>
   </div>
 
-  <!-- Masthead / Navigation -->
-  <header class="masthead" id="masthead">
+  <!-- Navigation (wechselt automatisch von Dunkel über 3D auf Hell im Editorial-Teil) -->
+  <header class="masthead masthead--dark" id="masthead">
     <div class="wrap masthead__inner">
-      <a href="#top" class="wordmark" aria-label="Startseite">
+      <a href="./index.html" class="wordmark" aria-label="Startseite">
         <span class="wordmark__main">[IHR HAFENBETRIEB]</span>
         <span class="wordmark__meta mono">OSTSEEKÜSTE // 54&deg;08&prime;N</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Hauptnavigation">
-        <a href="#leistungen">Leistungen</a>
-        <a href="#einsatz">Einsatzspektrum</a>
-        <a href="#archiv">Referenzen</a>
-        <a href="#karriere">Karriere <sup class="mono">06</sup></a>
-        <a href="#anfrage" class="cta-rect">Projekt anfragen &nearr;</a>
+        <a href="./index.html" class="is-current">Start</a>
+        <a href="./geschaeftsfelder.html">Geschäftsfelder</a>
+        <a href="./miettechnik.html">Miettechnik</a>
+        <a href="./unternehmen.html">Unternehmen</a>
+        <a href="./karriere.html">Karriere <sup class="mono">06</sup></a>
+        <a href="./kontakt.html" class="cta-rect">Projekt anfragen &nearr;</a>
       </nav>
 
       <button type="button" class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">
@@ -46,614 +64,303 @@
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="wrap mobile-menu__inner">
-        <a href="#leistungen" class="mobile-link"><span class="mono">01</span> Leistungen</a>
-        <a href="#einsatz" class="mobile-link"><span class="mono">02</span> Einsatzspektrum</a>
-        <a href="#archiv" class="mobile-link"><span class="mono">03</span> Referenzen &amp; Einblicke</a>
-        <a href="#karriere" class="mobile-link"><span class="mono">04</span> Karriere im Hafen</a>
-        <a href="#kontakt" class="mobile-link"><span class="mono">05</span> Standort &amp; Kontakt</a>
-        <a href="#anfrage" class="cta-rect cta-rect--full mobile-link">Projekt unverbindlich anfragen &nearr;</a>
+        <a href="./index.html" class="mobile-link"><span><span class="idx mono">01</span>Start &amp; 3D-Terminal</span><span class="mono">&rarr;</span></a>
+        <a href="./geschaeftsfelder.html" class="mobile-link"><span><span class="idx mono">02</span>Geschäftsfelder</span><span class="mono">&rarr;</span></a>
+        <a href="./miettechnik.html" class="mobile-link"><span><span class="idx mono">03</span>Miettechnik</span><span class="mono">&rarr;</span></a>
+        <a href="./unternehmen.html" class="mobile-link"><span><span class="idx mono">04</span>Unternehmen &amp; Referenzen</span><span class="mono">&rarr;</span></a>
+        <a href="./karriere.html" class="mobile-link"><span><span class="idx mono">05</span>Karriere &amp; Jobs</span><span class="mono">&rarr;</span></a>
+        <a href="./kontakt.html" class="cta-rect cta-rect--full mobile-link">Projekt anfragen &nearr;</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <!-- =========================================================
-         01. ASYMMETRISCHER SWISS-EDITORIAL HERO
+         INTERAKTIVE 3D-WEBGL SCROLL-EXPERIENCE (60 FPS MOBILE + DESKTOP)
          ========================================================= -->
-    <section class="hero-editorial">
-      <div class="wrap">
-        <div class="hero-top">
-          <div class="hero-headline-col">
-            <p class="mono kicker">HAFENLOGISTIK &middot; STAUEREI &middot; EXPORTVERPACKUNG</p>
-            <h1 class="display-xl">
-              VERPACKEN.<br>
-              STAUEN.<br>
-              <span class="text-signal">SICHERN.</span>
-            </h1>
-          </div>
+    <section class="harbor-stage" id="harborStage" aria-label="Interaktive 3D-Hafenführung">
+      <div class="harbor-sticky">
+        <img src="./assets/hero-port.jpg" alt="" class="harbor-fallback" aria-hidden="true">
+        <canvas id="harborCanvas" aria-label="Interaktive 3D-Darstellung eines Hafenterminals mit Kran, Exportkiste und Frachtschiff"></canvas>
+        <div class="harbor-vignette" aria-hidden="true"></div>
 
-          <div class="hero-aside-col">
-            <p class="hero-statement">
-              Fachbetrieb für seemäßige Exportverpackung, Schwer- und Projektgut-Stauerei sowie zertifizierte Ladungssicherung. Direkt an den Kais der Ostseeküste und bundesweit auf jedem Schiffstyp im Einsatz.
-            </p>
-
-            <div class="hero-links">
-              <a href="#anfrage" class="cta-rect">Projekt anfragen &nearr;</a>
-              <a href="#karriere" class="cta-line">Offene Stellen ansehen &rarr;</a>
+        <div class="harbor-hud">
+          <!-- Obere Telemetrie & direkte Kapitel-Steuerung -->
+          <div class="wrap hud-top">
+            <div class="hud-telemetry mono">
+              <span>LIVE 3D // <strong id="hudPhase">01 // HAFEN-TERMINAL</strong></span>
+              <span>KAMERA-SPLINE: <strong id="hudSplinePct">000%</strong></span>
             </div>
-
-            <dl class="hero-facts mono">
-              <div>
-                <dt>STANDARD</dt>
-                <dd>ISPM 15 / CTU</dd>
-              </div>
-              <div>
-                <dt>LADUNG</dt>
-                <dd>STÜCK- BIS SCHWERGUT</dd>
-              </div>
-              <div>
-                <dt>EINSATZ</dt>
-                <dd>24/7 NACH BEDARF</dd>
-              </div>
-            </dl>
+            <div class="hud-chapters" aria-label="3D-Kapitel direkt anspringen">
+              <button type="button" class="hud-chapter-btn is-active" title="Hafen-Terminal">01</button>
+              <button type="button" class="hud-chapter-btn" title="Exportverpackung">02</button>
+              <button type="button" class="hud-chapter-btn" title="Stauerei &amp; Schwergut">03</button>
+              <button type="button" class="hud-chapter-btn" title="Ladungssicherung">04</button>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Gerahmtes Vollbild-Foto mit technischer Bildlegende -->
-      <div class="wrap">
-        <figure class="hero-frame">
-          <div class="hero-frame__viewport">
-            <img src="./assets/hero-port.jpg" alt="Symbolbild eines nordeuropäischen Hafenterminals mit Krananlagen und Frachtschiff" class="hero-frame__img" id="heroParallax" loading="eager">
-          </div>
-          <figcaption class="frame-caption mono">
-            <span>ABB. 01 &mdash; HAFENTERMINAL (SYMBOLBILD &bull; PLATZ FÜR IHR EIGENES FOTO)</span>
-            <span>PONTON &middot; KÜMO &middot; SCHWERLASTSCHIFF &middot; OFFSHORE</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+          <!-- Kapitel-Einblendungen synchron zur 3D-Kamera -->
+          <div class="wrap">
+            <div class="stage-panels">
+              <!-- Kapitel 01: Hero -->
+              <div class="stage-panel stage-panel--hero is-active">
+                <h1 class="stage-hero-title">
+                  VERPACKEN.<br>
+                  STAUEN.<br>
+                  <span class="text-signal">SICHERN.</span>
+                </h1>
+                <p class="stage-hero-sub">
+                  Scrollen Sie durch unser interaktives 3D-Hafenterminal: Von der maßgefertigten ISPM-15-Exportkiste bis zum Schwerlast-Umschlag an Bord.
+                </p>
+                <div class="stage-hero-actions">
+                  <a href="./kontakt.html" class="cta-rect cta-rect--signal">Projekt anfragen &nearr;</a>
+                  <a href="./geschaeftsfelder.html" class="cta-rect cta-rect--ghost-light">Alle Geschäftsfelder &rarr;</a>
+                </div>
+              </div>
 
-    <!-- =========================================================
-         02. INTERAKTIVER LEISTUNGS-INDEX (KEINE SAAS-KARTEN)
-         ========================================================= -->
-    <section class="band" id="leistungen">
-      <div class="wrap">
-        <div class="band-header">
-          <span class="mono section-idx">[ 01 / GESCHÄFTSFELDER ]</span>
-          <h2 class="display-md">Vier Arbeitsbereiche.<br>Ein fester Ansprechpartner.</h2>
-        </div>
-
-        <div class="editorial-index">
-          <!-- Linke Sticky-Vorschau (Desktop) -->
-          <div class="index-preview">
-            <div class="index-preview__sticky">
-              <figure class="preview-stage" id="previewStage">
-                <div class="preview-stage__media" id="previewMedia">
-                  <img src="./assets/service-packaging.jpg" alt="Symbolbild Seemäßige Exportverpackung" id="previewImg">
-                  <div class="preview-schematic" id="previewSchematic" hidden>
-                    <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <line x1="16" y1="126" x2="224" y2="126" stroke="currentColor" stroke-width="1.5"/>
-                      <path d="M52 126V34H178L198 56" stroke="#D43F15" stroke-width="2.2"/>
-                      <path d="M52 68L92 34M92 34V126" stroke="currentColor" stroke-width="1.5"/>
-                      <line x1="150" y1="34" x2="150" y2="74" stroke="#D43F15" stroke-width="1.8" stroke-dasharray="4 3"/>
-                      <rect x="122" y="74" width="56" height="30" stroke="currentColor" stroke-width="1.8"/>
-                      <line x1="122" y1="74" x2="178" y2="104" stroke="currentColor" stroke-width="1" opacity="0.45"/>
-                    </svg>
-                    <span class="mono">FOTO-PLATZHALTER // MIETTECHNIK</span>
-                    <small>Hier erscheinen echte Fotos Ihres Fuhrparks &amp; Equipments.</small>
+              <!-- Kapitel 02: Explodierende Exportkiste -->
+              <div class="stage-panel">
+                <div class="stage-card">
+                  <span class="stage-card__kicker mono">01 // SEEMÄSSIGE VERPACKUNG</span>
+                  <h2>Maßgefertigte Exportkisten &amp; Korrosionsschutz.</h2>
+                  <p>
+                    Jede Seekiste, jeder Schwergutboden und jedes VCI-Schutzsystem wird exakt auf Schwerpunkt, Gewicht und Zielklima Ihres Industrieguts abgestimmt.
+                  </p>
+                  <div class="stage-card__meta mono">
+                    <span>IPPC / ISPM NR. 15 STANDARD</span>
+                    <a href="./geschaeftsfelder.html">DETAILS &rarr;</a>
                   </div>
                 </div>
-                <figcaption class="frame-caption mono" id="previewCaption">
-                  <span>ABB. 02 &mdash; SEEMÄSSIGE VERPACKUNG (SYMBOLBILD)</span>
-                  <span>ISPM 15</span>
-                </figcaption>
-              </figure>
-              <p class="preview-hint mono">Fahren oder tippen Sie auf einen Bereich, um Details zu öffnen.</p>
+              </div>
+
+              <!-- Kapitel 03: Hafenkran senkt Offshore-Monopile -->
+              <div class="stage-panel">
+                <div class="stage-card">
+                  <span class="stage-card__kicker mono">02 // STAUEREI &amp; SCHWERGUT</span>
+                  <h2>Präzision bei Projektladung &amp; Offshore-Fundamenten.</h2>
+                  <p>
+                    Vom Küstenmotorschiff über Pontons bis zum Schwerlastfrachter: Erfahrene Teams steuern Umschlag, Lastverteilung und maßgefertigte Lagerschalen direkt am Kai.
+                  </p>
+                  <div class="stage-card__meta mono">
+                    <span>STÜCKGUT &middot; SCHWERGUT &middot; OFFSHORE</span>
+                    <a href="./geschaeftsfelder.html">EINSATZSPEKTRUM &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kapitel 04: Seafastening / Lashing Vectors -->
+              <div class="stage-panel">
+                <div class="stage-card">
+                  <span class="stage-card__kicker mono">03 // LADUNGSSICHERUNG &amp; SEAFASTENING</span>
+                  <h2>Seefest gelascht für jede Route.</h2>
+                  <p>
+                    Zertifizierte Zurrmittel, Schweißarbeiten an Bord und vollständige Fotodokumentation sorgen dafür, dass kritische Fracht weltweit schadenfrei ankommt.
+                  </p>
+                  <div class="stage-card__meta mono">
+                    <span>SEE &middot; STRASSE &middot; SCHIENE</span>
+                    <a href="./kontakt.html">EINSATZ ANFRAGEN &nearr;</a>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <!-- Rechte Hairline-Indexliste -->
-          <div class="index-list" role="list">
-            <!-- 01 -->
-            <article class="index-row is-open" data-service="packaging" role="listitem">
-              <button type="button" class="index-row__trigger" aria-expanded="true">
-                <span class="index-row__num mono">01</span>
-                <span class="index-row__title">Seemäßige Verpackung</span>
-                <span class="index-row__tag mono">ISPM 15 / VCI</span>
-                <span class="index-row__icon mono" aria-hidden="true">&minus;</span>
-              </button>
-              <div class="index-row__panel">
-                <div class="mobile-only-figure">
-                  <img src="./assets/service-packaging.jpg" alt="Symbolbild Exportverpackung" loading="lazy">
-                  <span class="mono">SYMBOLBILD</span>
-                </div>
-                <p>
-                  Maßgefertigte Seekisten, Schwergutböden und Verschläge für weltweite Exporte – exakt abgestimmt auf Gewicht, Schwerpunkt und Klimabelastung der Fracht.
-                </p>
-                <ul class="spec-bullets mono">
-                  <li>Behandeltes Export-Holz nach IPPC / ISPM Nr. 15</li>
-                  <li>VCI-Korrosionsschutz, Schrumpf- &amp; Alufolien inkl. Trockenmittel</li>
-                  <li>Fertigung in eigener Halle oder direkt beim Auftraggeber</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- 02 -->
-            <article class="index-row" data-service="stevedoring" role="listitem">
-              <button type="button" class="index-row__trigger" aria-expanded="false">
-                <span class="index-row__num mono">02</span>
-                <span class="index-row__title">Stauerei &amp; Projektumschlag</span>
-                <span class="index-row__tag mono">SCHWERGUT / OFFSHORE</span>
-                <span class="index-row__icon mono" aria-hidden="true">+</span>
-              </button>
-              <div class="index-row__panel" hidden>
-                <div class="mobile-only-figure">
-                  <img src="./assets/service-stevedoring.jpg" alt="Symbolbild Stauerei und Schwergut" loading="lazy">
-                  <span class="mono">SYMBOLBILD</span>
-                </div>
-                <p>
-                  Erfahrene Teams für den Umschlag und das fachgerechte Stauen anspruchsvoller Stück-, Schwer- und Offshore-Ladungen – vom Ponton über Küstenmotorschiffe bis zum Spezialfrachter.
-                </p>
-                <ul class="spec-bullets mono">
-                  <li>Stauung von Großanlagen, Motoren &amp; Offshore-Fundamenten</li>
-                  <li>Anfertigung passgenauer Holz- &amp; Stahl-Lagerschalen</li>
-                  <li>Kranbegleitung &amp; präzise Lastverteilung im Laderaum</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- 03 -->
-            <article class="index-row" data-service="lashing" role="listitem">
-              <button type="button" class="index-row__trigger" aria-expanded="false">
-                <span class="index-row__num mono">03</span>
-                <span class="index-row__title">Ladungssicherung &amp; Laschen</span>
-                <span class="index-row__tag mono">SEE / STRASSE / SCHIENE</span>
-                <span class="index-row__icon mono" aria-hidden="true">+</span>
-              </button>
-              <div class="index-row__panel" hidden>
-                <div class="mobile-only-figure">
-                  <img src="./assets/service-lashing.jpg" alt="Symbolbild Ladungssicherung" loading="lazy">
-                  <span class="mono">SYMBOLBILD</span>
-                </div>
-                <p>
-                  Seefeste Verzurrung, Seafastening-Schweißarbeiten und normgerechte Sicherung überdimensionaler Projektladung für den reibungslosen Weitertransport.
-                </p>
-                <ul class="spec-bullets mono">
-                  <li>Zertifizierte Zurrketten, Spannschlösser &amp; Seafastening</li>
-                  <li>Container-Stuffing nach CTU-Code</li>
-                  <li>Vollständige Fotodokumentation für Reederei &amp; Versicherer</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- 04 -->
-            <article class="index-row" data-service="rental" role="listitem">
-              <button type="button" class="index-row__trigger" aria-expanded="false">
-                <span class="index-row__num mono">04</span>
-                <span class="index-row__title">Miettechnik &amp; Hafen-Equipment</span>
-                <span class="index-row__tag mono">PROJEKTMIETE</span>
-                <span class="index-row__icon mono" aria-hidden="true">+</span>
-              </button>
-              <div class="index-row__panel" hidden>
-                <p>
-                  Geprüfte Spezialgeräte, Hebe- und Fördertechnik auf Abruf – ideal zum Abfangen von Spitzenlasten im Hafen-, Terminal- oder Werftbetrieb.
-                </p>
-                <ul class="spec-bullets mono">
-                  <li>Flexible Tages-, Wochen- &amp; Projektmiete</li>
-                  <li>Regelmäßig geprüfte Hebe- &amp; Sicherungstechnik</li>
-                  <li>Direkte Anlieferung ans Terminal nach Absprache</li>
-                </ul>
-              </div>
-            </article>
+            <div class="scroll-indicator mono">
+              <span>WEITERSCROLLEN FÜR 3D-KAMERAFAHRT &darr;</span>
+              <span>ECHTZEIT-WEBGL &middot; 100% LOKAL</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         03. TECHNISCHE SPEZIFIKATIONS-MATRIX (TIEFES CHARCOAL)
-         ========================================================= -->
-    <section class="band band--ink" id="einsatz">
-      <div class="wrap">
-        <div class="matrix-top">
-          <div>
-            <span class="mono section-idx section-idx--ink">[ 02 / EINSATZSPEKTRUM ]</span>
-            <h2 class="display-md">Auf jedem Schiffstyp.<br>Für jede Tonnage.</h2>
-          </div>
-
-          <div class="matrix-filters mono" role="tablist" aria-label="Einsatzbereiche wählen">
-            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-matrix="offshore">[01] OFFSHORE</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-matrix="schwergut">[02] SCHWERGUT</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-matrix="container">[03] CONTAINER</button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-matrix="export">[04] EXPORT</button>
-          </div>
-        </div>
-
-        <div class="dossier-grid" id="matrixPanel" aria-live="polite">
-          <div class="dossier-summary">
-            <span class="mono dossier-code" id="mCode">DATENBLATT // 01-OFFSHORE</span>
-            <h3 class="dossier-title" id="mTitle">Bettung &amp; Seafastening für Offshore-Großkomponenten</h3>
-            <p class="dossier-desc" id="mDesc">
-              Für starkwandige Fundamente, Übergangsstücke und Windkraft-Baugruppen entstehen maßgenaue Holz- und Stahl-Lagerschalen inklusive seefester Verzurrung direkt am Verladeterminal.
-            </p>
-            <a href="#anfrage" class="cta-rect">Einsatz abstimmen &nearr;</a>
-          </div>
-
-          <dl class="spec-table">
-            <div class="spec-table__row">
-              <dt class="mono">SCHIFFSTYPEN</dt>
-              <dd id="mShips">Errichterschiffe, Schwerlastpontons, Projektfrachter</dd>
-            </div>
-            <div class="spec-table__row">
-              <dt class="mono">KERNARBEITEN</dt>
-              <dd id="mTasks">Lagerschalenbau (Holz/Stahl), Seafastening, Schweißarbeiten</dd>
-            </div>
-            <div class="spec-table__row">
-              <dt class="mono">EINSATZGEBIET</dt>
-              <dd id="mArea">Häfen der Ostseeküste &amp; Projektstandorte überregional</dd>
-            </div>
-            <div class="spec-table__row">
-              <dt class="mono">DOKUMENTATION</dt>
-              <dd id="mDoc">Abnahmeprotokoll, Materialnachweis &amp; Fotodokumentation</dd>
-            </div>
-          </dl>
-        </div>
+    <!-- Kinetisches Ticker-Band -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>VERPACKUNG NACH ISPM 15</span>
+        <span>&bull;</span>
+        <span>SCHWERGUT-STAUEREI</span>
+        <span>&bull;</span>
+        <span>OFFSHORE-LOGISTIK</span>
+        <span>&bull;</span>
+        <span>LADUNGSSICHERUNG</span>
+        <span>&bull;</span>
+        <span>MIETTECHNIK AM KAI</span>
+        <span>&bull;</span>
+        <span>OSTSEEKÜSTE &amp; BUNDESWEIT</span>
+        <span>&bull;</span>
+        <span>VERPACKUNG NACH ISPM 15</span>
+        <span>&bull;</span>
+        <span>SCHWERGUT-STAUEREI</span>
+        <span>&bull;</span>
+        <span>OFFSHORE-LOGISTIK</span>
+        <span>&bull;</span>
+        <span>LADUNGSSICHERUNG</span>
+        <span>&bull;</span>
+        <span>MIETTECHNIK AM KAI</span>
+        <span>&bull;</span>
+        <span>OSTSEEKÜSTE &amp; BUNDESWEIT</span>
       </div>
-    </section>
+    </div>
 
     <!-- =========================================================
-         04. ASYMMETRISCHES REFERENZ-ARCHIV (PLATZHALTER)
+         KENNZAHLEN (ANIMIERTE COUNTER)
          ========================================================= -->
-    <section class="band" id="archiv">
+    <section class="band">
       <div class="wrap">
-        <div class="band-header band-header--split">
+        <div class="band-header band-header--split gsap-reveal">
           <div>
-            <span class="mono section-idx">[ 03 / REFERENZ-ARCHIV ]</span>
-            <h2 class="display-md">Platz für Ihre echten Projekte.</h2>
+            <span class="mono section-idx">[ ÜBERBLICK // FAKTEN ]</span>
+            <h2 class="display-md">Struktur statt Baukasten.<br>Gemacht für Entscheider &amp; Bewerber.</h2>
           </div>
-          <p class="band-note">
-            Statt langsamer Hintergrund-Diashows präsentiert die fertige Website ausgewählte Einsätze klar gegliedert mit realen Fotos und Eckdaten.
+          <p class="lead-copy">
+            Alle Kernbereiche sind sauber auf eigenen, blitzschnell ladenden Unterseiten gegliedert – klar für Reedereien, Projektpartner und neue Fachkräfte auf dem Smartphone.
           </p>
         </div>
 
-        <div class="archive-grid">
-          <div class="draft-slot draft-slot--wide">
-            <div class="draft-slot__top mono">
-              <span>REF. 01 // HAUPTPROJEKT</span>
-              <span>16:10 ORIGINALFOTO</span>
-            </div>
-            <div class="draft-slot__bottom">
-              <h3>Schwergut- &amp; Offshore-Verladung</h3>
-              <p>Hier steht später Ihr eindrucksvollstes Einsatzfoto mit 3 klaren Fakten: Gewicht, Schiffstyp und Hafen.</p>
-            </div>
+        <div class="kpi-strip gsap-reveal">
+          <div class="kpi-cell">
+            <span class="kpi-num"><span data-count-to="24">24</span>/7</span>
+            <span class="kpi-label mono">FLEXIBEL AM TERMINAL</span>
           </div>
-
-          <div class="draft-slot">
-            <div class="draft-slot__top mono">
-              <span>REF. 02 // VERPACKUNG</span>
-              <span>4:3 ORIGINALFOTO</span>
-            </div>
-            <div class="draft-slot__bottom">
-              <h3>Export-Sonderkiste</h3>
-              <p>Detailaufnahme aus Ihrer Verpackungshalle inklusive Korrosionsschutz.</p>
-            </div>
+          <div class="kpi-cell">
+            <span class="kpi-num">ISPM <span data-count-to="15">15</span></span>
+            <span class="kpi-label mono">EXPORT-HOLZSTANDARD</span>
           </div>
-
-          <div class="draft-slot">
-            <div class="draft-slot__top mono">
-              <span>REF. 03 // TEAM</span>
-              <span>4:3 ORIGINALFOTO</span>
-            </div>
-            <div class="draft-slot__bottom">
-              <h3>Mannschaft an der Kaikante</h3>
-              <p>Echte Gesichter aus dem Betrieb wirken überzeugender als jedes Stockfoto.</p>
-            </div>
+          <div class="kpi-cell">
+            <span class="kpi-num"><span data-count-to="6">6</span></span>
+            <span class="kpi-label mono">EIGENSTÄNDIGE SEITEN</span>
           </div>
-
-          <div class="draft-slot draft-slot--cert">
-            <div class="draft-slot__top mono">
-              <span>ZERTIFIKATE &amp; PARTNER</span>
-              <span>LOGOLEISTE</span>
-            </div>
-            <div class="cert-list mono">
-              <span>[ IPPC / ISPM 15 ]</span>
-              <span>[ ARBEITSSICHERHEIT ]</span>
-              <span>[ PARTNER-REEDEREIEN ]</span>
-              <span>[ HAFEN-NETZWERK ]</span>
-            </div>
+          <div class="kpi-cell">
+            <span class="kpi-num"><span data-count-to="60" data-suffix="s">60s</span></span>
+            <span class="kpi-label mono">MOBILE KURZBEWERBUNG</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         05. TYPOGRAFISCHES JOB-BOARD & 60-SEK.-BEWERBUNG
+         MEHRSEITEN-GATEWAY (DIREKTE EINSTIEGE IN ALLE UNTERSEITEN)
          ========================================================= -->
-    <section class="band band--stone" id="karriere">
+    <section class="band band--stone">
       <div class="wrap">
-        <div class="career-grid">
-          <div class="career-lead">
-            <span class="mono section-idx">[ 04 / KARRIERE IM HAFEN ]</span>
-            <h2 class="display-md">Echte Arbeit.<br>Frische Seeluft.</h2>
-            <p class="career-intro">
-              Kein Bewerbungs-Marathon und kein Lebenslauf-Upload auf dem Handy: Interessierte wählen einfach ihren Bereich und fordern in einer Minute einen Rückruf an.
-            </p>
+        <div class="band-header gsap-reveal">
+          <span class="mono section-idx">[ BEREICHE ENTDECKEN ]</span>
+          <h2 class="display-md">Alle Unternehmensbereiche auf eigenen Seiten.</h2>
+        </div>
 
-            <ol class="fact-list">
-              <li>
-                <span class="mono">01</span>
-                <div>
-                  <strong>Feste Einarbeitung</strong>
-                  <span>Auch engagierte Quereinsteiger werden Schritt für Schritt eingearbeitet.</span>
-                </div>
-              </li>
-              <li>
-                <span class="mono">02</span>
-                <div>
-                  <strong>Gesundheit &amp; Sicherheit</strong>
-                  <span>Strukturiertes betriebliches Gesundheitsmanagement und klare Abläufe.</span>
-                </div>
-              </li>
-              <li>
-                <span class="mono">03</span>
-                <div>
-                  <strong>Ausbildung &amp; Studium</strong>
-                  <span>Einstiegsmöglichkeiten für Auszubildende, Praktikanten und Werkstudenten.</span>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="job-board">
-            <div class="job-board__head mono">
-              <span>AKTUELLE BEREICHE (BEISPIEL)</span>
-              <span>AUSWÄHLEN &darr;</span>
+        <div class="gateway-grid">
+          <a href="./geschaeftsfelder.html" class="gateway-card gsap-reveal">
+            <div class="gateway-card__media">
+              <img src="./assets/service-stevedoring.jpg" alt="Symbolbild Geschäftsfelder Stauerei und Verpackung" loading="lazy">
+              <span class="gateway-card__tag mono">SYMBOLBILD</span>
             </div>
-
-            <div class="job-rows" id="jobRows" role="radiogroup" aria-label="Stellenbereich wählen">
-              <button type="button" class="job-row is-selected" role="radio" aria-checked="true" data-role="Hafenarbeiter / Quereinsteiger (m/w/d)">
-                <span class="job-row__title">Hafenarbeiter &amp; Quereinsteiger</span>
-                <span class="job-row__meta mono">VOLLZEIT &middot; KAIKANTE</span>
-                <span class="job-row__arrow mono">&rarr;</span>
-              </button>
-              <button type="button" class="job-row" role="radio" aria-checked="false" data-role="Kranfahrer im Hafen (m/w/d)">
-                <span class="job-row__title">Hafenarbeiter als Kranfahrer</span>
-                <span class="job-row__meta mono">VOLLZEIT &middot; UMSCHLAG</span>
-                <span class="job-row__arrow mono">&rarr;</span>
-              </button>
-              <button type="button" class="job-row" role="radio" aria-checked="false" data-role="Schweißer / Seafastening (m/w/d)">
-                <span class="job-row__title">Hafenarbeiter als Schweißer</span>
-                <span class="job-row__meta mono">VOLLZEIT &middot; SEAFASTENING</span>
-                <span class="job-row__arrow mono">&rarr;</span>
-              </button>
-              <button type="button" class="job-row" role="radio" aria-checked="false" data-role="Lager & Logistik (m/w/d)">
-                <span class="job-row__title">Mitarbeiter Lager &amp; Logistik</span>
-                <span class="job-row__meta mono">VOLLZEIT &middot; VERPACKUNG</span>
-                <span class="job-row__arrow mono">&rarr;</span>
-              </button>
-              <button type="button" class="job-row" role="radio" aria-checked="false" data-role="Projektsachbearbeitung (m/w/d)">
-                <span class="job-row__title">Sachbearbeitung Projekte</span>
-                <span class="job-row__meta mono">VOLLZEIT &middot; DISPOSITION</span>
-                <span class="job-row__arrow mono">&rarr;</span>
-              </button>
-              <button type="button" class="job-row" role="radio" aria-checked="false" data-role="Ausbildung / Studenten">
-                <span class="job-row__title">Ausbildung &amp; Werkstudenten</span>
-                <span class="job-row__meta mono">NACHWUCHS &middot; PRAXIS</span>
-                <span class="job-row__arrow mono">&rarr;</span>
-              </button>
+            <div class="gateway-card__body">
+              <div class="gateway-card__top mono"><span>SEITE 01</span><span>VERPACKEN &middot; STAUEN &middot; SICHERN</span></div>
+              <h3>Geschäftsfelder &amp; Einsatzspektrum</h3>
+              <p>Interaktive Leistungsübersicht und technisches Datenblatt für Offshore, Schwergut, Container und Exportverpackung.</p>
+              <span class="gateway-card__link mono">ZUR SEITE GESCHÄFTSFELDER &rarr;</span>
             </div>
+          </a>
 
-            <!-- Minimalistische 60-Sekunden-Kurzbewerbung -->
-            <form id="careerForm" class="inline-form" novalidate>
-              <div class="inline-form__selected mono">
-                GEWÄHLT: <strong id="selectedRoleText">Hafenarbeiter / Quereinsteiger (m/w/d)</strong>
-              </div>
-              <div class="inline-form__fields">
-                <label class="u-field">
-                  <span class="mono">NAME</span>
-                  <input type="text" name="name" placeholder="Vor- und Nachname" required>
-                </label>
-                <label class="u-field">
-                  <span class="mono">TELEFON ODER E-MAIL</span>
-                  <input type="text" name="contact" placeholder="Für kurzen Rückruf" required>
-                </label>
-              </div>
-              <div class="inline-form__footer">
-                <button type="submit" class="cta-rect">Rückruf anfordern (Demo) &nearr;</button>
-                <span class="mono form-status" id="careerStatus" aria-live="polite">Demo-Modus: Kein echter Versand.</span>
-              </div>
-            </form>
-          </div>
+          <a href="./miettechnik.html" class="gateway-card gsap-reveal">
+            <div class="schematic-stage">
+              <svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="16" y1="104" x2="224" y2="104" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M52 104V24H178L198 44" stroke="#F05A28" stroke-width="2.2"/>
+                <path d="M52 54L92 24M92 24V104" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="148" y1="24" x2="148" y2="58" stroke="#F05A28" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <rect x="122" y="58" width="52" height="26" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+              <span class="mono">FOTO-PLATZHALTER // FUHRPARK</span>
+              <small>Platz für echte Aufnahmen Ihrer Mietgeräte</small>
+            </div>
+            <div class="gateway-card__body">
+              <div class="gateway-card__top mono"><span>SEITE 02</span><span>EQUIPMENT AUF ABRUF</span></div>
+              <h3>Miettechnik &amp; Hafen-Equipment</h3>
+              <p>Filterbare Übersicht über Hebe-, Förder- und Sicherungstechnik für kurzfristige Spitzenlasten an Terminal und Werft.</p>
+              <span class="gateway-card__link mono">ZUR SEITE MIETTECHNIK &rarr;</span>
+            </div>
+          </a>
+
+          <a href="./unternehmen.html" class="gateway-card gsap-reveal">
+            <div class="gateway-card__media">
+              <img src="./assets/service-packaging.jpg" alt="Symbolbild Unternehmen und Referenzen" loading="lazy">
+              <span class="gateway-card__tag mono">SYMBOLBILD</span>
+            </div>
+            <div class="gateway-card__body">
+              <div class="gateway-card__top mono"><span>SEITE 03</span><span>PHILOSOPHIE &middot; BGM &middot; ARCHIV</span></div>
+              <h3>Unternehmen &amp; Referenzen</h3>
+              <p>Haltung, betriebliches Gesundheitsmanagement (BGM), Sicherheitskultur und kuratierte Flächen für Ihre echten Projektfotos.</p>
+              <span class="gateway-card__link mono">ZUR SEITE UNTERNEHMEN &rarr;</span>
+            </div>
+          </a>
+
+          <a href="./karriere.html" class="gateway-card gsap-reveal">
+            <div class="gateway-card__media">
+              <img src="./assets/service-lashing.jpg" alt="Symbolbild Karriere im Hafen" loading="lazy">
+              <span class="gateway-card__tag mono">SYMBOLBILD</span>
+            </div>
+            <div class="gateway-card__body">
+              <div class="gateway-card__top mono"><span>SEITE 04</span><span>6 BEREICHE + AUSBILDUNG</span></div>
+              <h3>Karriere &amp; 60-Sek.-Bewerbung</h3>
+              <p>Hafenarbeiter, Kranfahrer, Schweißer, Quereinsteiger, Logistik, Projekte, Ausbildung &amp; Studenten – direkt mobil bewerben.</p>
+              <span class="gateway-card__link mono">ZUR SEITE KARRIERE &rarr;</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         06. ARCHITEKTONISCHES PROJEKTANFRAGE-BLATT (3 SCHRITTE)
-         ========================================================= -->
-    <section class="band" id="anfrage">
-      <div class="wrap">
-        <div class="sheet">
-          <div class="sheet__top">
-            <div>
-              <span class="mono section-idx">[ 05 / B2B-PROJEKTANFRAGE ]</span>
-              <h2 class="display-md">Einsatz kurz voranmelden.</h2>
-            </div>
-            <div class="sheet__steps mono" aria-label="Fortschritt">
-              <span class="step-tab is-active" data-step-tab="1">01 LEISTUNG</span>
-              <span class="step-tab" data-step-tab="2">02 ORT &amp; ZEIT</span>
-              <span class="step-tab" data-step-tab="3">03 KONTAKT</span>
-            </div>
-          </div>
-
-          <form id="projectWizard" class="sheet__body" novalidate>
-            <!-- Schritt 1 -->
-            <div class="sheet__pane is-active" data-pane="1">
-              <div class="select-matrix">
-                <label class="select-tile">
-                  <input type="radio" name="service" value="Seemäßige Verpackung" checked>
-                  <span class="mono">01</span>
-                  <strong>Seemäßige Verpackung</strong>
-                  <small>Exportkisten, ISPM 15, Korrosionsschutz</small>
-                </label>
-                <label class="select-tile">
-                  <input type="radio" name="service" value="Stauerei & Projektumschlag">
-                  <span class="mono">02</span>
-                  <strong>Stauerei &amp; Umschlag</strong>
-                  <small>Stückgut, Schwergut, Offshore-Fracht</small>
-                </label>
-                <label class="select-tile">
-                  <input type="radio" name="service" value="Ladungssicherung">
-                  <span class="mono">03</span>
-                  <strong>Ladungssicherung</strong>
-                  <small>Laschen, Seafastening, Lagerschalen</small>
-                </label>
-                <label class="select-tile">
-                  <input type="radio" name="service" value="Miettechnik">
-                  <span class="mono">04</span>
-                  <strong>Miettechnik</strong>
-                  <small>Hebe- &amp; Hafentechnik auf Abruf</small>
-                </label>
-              </div>
-              <div class="sheet__actions">
-                <span class="mono">SCHRITT 1 VON 3</span>
-                <button type="button" class="cta-rect" data-next>Weiter &rarr;</button>
-              </div>
-            </div>
-
-            <!-- Schritt 2 -->
-            <div class="sheet__pane" data-pane="2">
-              <div class="inline-form__fields">
-                <label class="u-field">
-                  <span class="mono">EINSATZORT</span>
-                  <select name="location">
-                    <option value="Ostseehafen / Überseehafen">Ostseehafen / Überseehafen</option>
-                    <option value="Nordseehafen / Binnenhafen">Nordseehafen / Binnenhafen</option>
-                    <option value="Werft oder Industriestandort">Werft oder Industriestandort</option>
-                    <option value="Noch in Abstimmung">Noch in Abstimmung</option>
-                  </select>
-                </label>
-                <label class="u-field">
-                  <span class="mono">ZEITFENSTER</span>
-                  <select name="timing">
-                    <option value="Kurzfristig / Eilig">Kurzfristig / Eilig</option>
-                    <option value="In den nächsten 2–4 Wochen">In den nächsten 2–4 Wochen</option>
-                    <option value="Langfristige Projektplanung">Langfristige Projektplanung</option>
-                  </select>
-                </label>
-              </div>
-              <div class="sheet__actions">
-                <button type="button" class="cta-line" data-prev>&larr; Zurück</button>
-                <button type="button" class="cta-rect" data-next>Weiter &rarr;</button>
-              </div>
-            </div>
-
-            <!-- Schritt 3 -->
-            <div class="sheet__pane" data-pane="3">
-              <div class="inline-form__fields">
-                <label class="u-field">
-                  <span class="mono">FIRMA / ANSPRECHPARTNER</span>
-                  <input type="text" name="company" placeholder="Beispiel Reederei GmbH" required>
-                </label>
-                <label class="u-field">
-                  <span class="mono">TELEFON ODER E-MAIL</span>
-                  <input type="text" name="contact" placeholder="muster@beispiel.de" required>
-                </label>
-              </div>
-              <div class="sheet__actions">
-                <button type="button" class="cta-line" data-prev>&larr; Zurück</button>
-                <button type="submit" class="cta-rect">Demo-Anfrage testen &nearr;</button>
-              </div>
-            </div>
-
-            <!-- Inline-Bestätigung statt SaaS-Popup -->
-            <div class="sheet__confirm" id="wizardConfirm" hidden aria-live="polite">
-              <span class="mono text-signal">DEMO-BESTÄTIGUNG // KEIN VERSAND</span>
-              <p id="wizardConfirmText"></p>
-              <button type="button" class="cta-line" id="wizardReset">Neue Demo-Anfrage starten &rarr;</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         07. KONTAKT & DSGVO-2-KLICK-KARTE
-         ========================================================= -->
-    <section class="band band--ink" id="kontakt">
-      <div class="wrap contact-split">
+    <!-- Abschluss-CTA -->
+    <section class="band band--ink">
+      <div class="wrap closing-cta gsap-reveal">
         <div>
-          <span class="mono section-idx section-idx--ink">[ 06 / KONTAKT-PLATZHALTER ]</span>
-          <h2 class="display-md">Kurze Wege.<br>Klare Ansagen.</h2>
-          <p class="contact-note">
-            Alle Angaben unten sind neutrale Platzhalter. Bei Umsetzung binden wir Ihre offiziellen Kontaktdaten, Ansprechpartner und Durchwahlen sauber ein.
-          </p>
-
-          <dl class="spec-table">
-            <div class="spec-table__row">
-              <dt class="mono">BETRIEB</dt>
-              <dd>[Ihr Hafenbetrieb GmbH]</dd>
-            </div>
-            <div class="spec-table__row">
-              <dt class="mono">STANDORT</dt>
-              <dd>[Hafenstraße 1, 18XXX Ostseeregion]</dd>
-            </div>
-            <div class="spec-table__row">
-              <dt class="mono">TELEFON</dt>
-              <dd>[+49 (0) 381 / 000 000 0]</dd>
-            </div>
-            <div class="spec-table__row">
-              <dt class="mono">E-MAIL</dt>
-              <dd>[kontakt@ihr-hafenbetrieb.de]</dd>
-            </div>
-          </dl>
+          <span class="mono section-idx">[ DIREKTER DRAHT ]</span>
+          <h2 class="display-md">Projekt geplant oder kurzfristigen Bedarf am Kai?</h2>
         </div>
-
-        <div class="map-blueprint">
-          <div class="map-blueprint__grid" aria-hidden="true"></div>
-          <div class="map-blueprint__content">
-            <span class="mono">DSGVO // 2-KLICK-KARTE</span>
-            <h3>Keine unbemerkte Datenübertragung</h3>
-            <p>
-              Beim Laden dieser Seite werden weder Google-Schriften noch Google-Maps-Skripte nachgeladen. Besucher aktivieren eine Anfahrtskarte erst nach bewusstem Klick.
-            </p>
-            <button type="button" class="cta-rect" id="mapToggleBtn">Karten-Hinweis testen</button>
-            <p class="mono map-feedback" id="mapFeedback" hidden>
-              &check; In der Live-Version würde erst jetzt die interaktive Hafen-Anfahrtskarte geladen.
-            </p>
-          </div>
-        </div>
+        <a href="./kontakt.html" class="cta-rect">Zur 3-Schritt-Projektanfrage &nearr;</a>
       </div>
     </section>
   </main>
 
-  <!-- Minimalistischer Swiss Footer -->
+  <!-- Gemeinsamer Footer -->
   <footer class="footer">
-    <div class="wrap footer__inner">
-      <div class="footer__left">
-        <strong>[IHR HAFENBETRIEB]</strong>
-        <span class="mono">UNVERBINDLICHER DESIGN-ENTWURF &middot; NOINDEX &middot; 0 COOKIES &middot; LOKALE SCHRIFTEN</span>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <strong>[IHR HAFENBETRIEB]</strong>
+          <span class="mono">UNVERBINDLICHER 3D-DESIGN-ENTWURF &middot; NOINDEX &middot; 0 COOKIES &middot; 100% LOKAL</span>
+        </div>
+        <nav class="footer__nav mono" aria-label="Footer-Navigation">
+          <a href="./index.html">Start</a>
+          <a href="./geschaeftsfelder.html">Geschäftsfelder</a>
+          <a href="./miettechnik.html">Miettechnik</a>
+          <a href="./unternehmen.html">Unternehmen</a>
+          <a href="./karriere.html">Karriere</a>
+          <a href="./kontakt.html">Kontakt</a>
+        </nav>
       </div>
-      <div class="footer__right mono">
-        <span>ENTWURF: ERIK SCHNEIDER</span>
-        <span>&middot;</span>
+      <div class="footer__bottom mono">
+        <span>ENTWURF: ERIK SCHNEIDER &middot; LOKALE FOUNDRY-SCHRIFTEN &amp; THREE.JS</span>
         <button type="button" class="footer-info-btn mono" id="footerInfoBtn">HINWEISE ZUM ENTWURF</button>
       </div>
-    </div>
-    <div class="wrap footer__disclosure" id="footerDisclosure" hidden>
-      <p>
-        Dies ist eine nicht öffentlich indexierte (<code>noindex</code>) Beispiel-Ansicht von Erik Schneider. Sämtliche Texte, Kennzahlen und Fotos sind allgemeine Platzhalter bzw. Symbolbilder ohne Bezug auf geschützte Originalinhalte. Interesse an der Umsetzung? Nutzen Sie einfach die Kontaktdaten auf Ihrer Postkarte.
-      </p>
+      <div class="footer__disclosure" id="footerDisclosure" hidden>
+        <p>
+          Dies ist eine nicht öffentlich indexierte (<code>noindex</code>) Beispiel-Website von Erik Schneider. Sämtliche Texte, Kennzahlen und Fotos sind allgemeine Platzhalter bzw. Symbolbilder ohne Übernahme geschützter Originalinhalte.
+        </p>
+      </div>
     </div>
   </footer>
 
-  <!-- Scharfe mobile Schnell-Leiste -->
+  <!-- Mobile Sticky Bar -->
   <div class="mobile-bar" aria-label="Schnellaktionen">
-    <a href="#anfrage" class="mobile-bar__primary">PROJEKT ANFRAGEN &nearr;</a>
-    <a href="#karriere" class="mobile-bar__secondary">JOBS IM HAFEN</a>
+    <a href="./kontakt.html" class="mobile-bar__primary">PROJEKT ANFRAGEN &nearr;</a>
+    <a href="./karriere.html" class="mobile-bar__secondary">JOBS IM HAFEN</a>
   </div>
 
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="./harbor3d.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>

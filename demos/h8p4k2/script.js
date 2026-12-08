@@ -1,10 +1,92 @@
 (() => {
   "use strict";
 
-  // 1. Scroll-Fortschrittslinie & subtiler Frame-Parallax
-  const scrollLine = document.getElementById("scrollLine");
-  const heroParallax = document.getElementById("heroParallax");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // =========================================================
+  // 1. CINEMATIC PRELOADER (auf Startseite mit 3D-Szene)
+  // =========================================================
+  const preloader = document.getElementById("preloader");
+  if (preloader) {
+    const fill = document.getElementById("preloaderFill");
+    const pct = document.getElementById("preloaderPct");
+    let progress = 0;
+    let sceneReady = false;
+
+    window.addEventListener("harbor3d:ready", () => {
+      sceneReady = true;
+    });
+
+    const finishPreloader = () => {
+      if (fill) fill.style.width = "100%";
+      if (pct) pct.textContent = "100%";
+      setTimeout(() => {
+        preloader.classList.add("is-done");
+      }, 220);
+    };
+
+    if (reducedMotion || sessionStorage.getItem("h8p4k2_loaded") === "1") {
+      preloader.classList.add("is-done");
+    } else {
+      const tick = setInterval(() => {
+        progress = Math.min(sceneReady ? 100 : 88, progress + (sceneReady ? 18 : 11));
+        if (fill) fill.style.width = `${progress}%`;
+        if (pct) pct.textContent = `${String(progress).padStart(3, "0")}%`;
+        if (progress >= 100) {
+          clearInterval(tick);
+          sessionStorage.setItem("h8p4k2_loaded", "1");
+          finishPreloader();
+        }
+      }, 45);
+
+      // Sicherheits-Timeout (falls WebGL deaktiviert)
+      setTimeout(() => {
+        clearInterval(tick);
+        sessionStorage.setItem("h8p4k2_loaded", "1");
+        finishPreloader();
+      }, 1600);
+    }
+  }
+
+  // =========================================================
+  // 2. SMOOTH MULTI-PAGE CURTAIN TRANSITIONS
+  // =========================================================
+  const curtain = document.getElementById("pageCurtain");
+  if (curtain && !reducedMotion) {
+    document.querySelectorAll("a[href]").forEach((link) => {
+      const href = link.getAttribute("href");
+      if (
+        !href ||
+        href.startsWith("#") ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        href.startsWith("http") ||
+        link.target === "_blank"
+      ) {
+        return;
+      }
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        curtain.classList.add("is-entering");
+        setTimeout(() => {
+          window.location.href = href;
+        }, 340);
+      });
+    });
+
+    // Browser Back/Forward Cache Reset
+    window.addEventListener("pageshow", () => {
+      curtain.classList.remove("is-entering");
+    });
+  }
+
+  // =========================================================
+  // 3. SCROLL PROGRESS & MASTHEAD THEME SWITCH (3D STAGE)
+  // =========================================================
+  const scrollLine = document.getElementById("scrollLine");
+  const masthead = document.getElementById("masthead");
+  const harborStage = document.getElementById("harborStage");
 
   const onScroll = () => {
     const y = window.scrollY || document.documentElement.scrollTop;
@@ -12,15 +94,61 @@
     if (scrollLine && h > 0) {
       scrollLine.style.width = `${Math.min(100, Math.max(0, (y / h) * 100))}%`;
     }
-    if (heroParallax && !reducedMotion && y < window.innerHeight * 1.4) {
-      const shift = y * 0.08;
-      heroParallax.style.transform = `translate3d(0, ${shift}px, 0) scale(1.06)`;
+    if (masthead && harborStage) {
+      const rect = harborStage.getBoundingClientRect();
+      const inDark3D = rect.bottom > 80;
+      masthead.classList.toggle("masthead--dark", inDark3D);
     }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // 2. Demo-Streifen schließen
+  // =========================================================
+  // 4. GSAP + SCROLLTRIGGER REVEALS & COUNTERS
+  // =========================================================
+  if (window.gsap && !reducedMotion) {
+    if (window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    document.querySelectorAll(".gsap-reveal").forEach((el) => {
+      window.gsap.fromTo(
+        el,
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          ease: "power3.out",
+          scrollTrigger: window.ScrollTrigger
+            ? { trigger: el, start: "top 88%", once: true }
+            : undefined
+        }
+      );
+    });
+
+    // Animierte Zahlen-Counter
+    document.querySelectorAll("[data-count-to]").forEach((el) => {
+      const target = Number(el.dataset.countTo);
+      const suffix = el.dataset.suffix || "";
+      const obj = { val: 0 };
+      window.gsap.to(obj, {
+        val: target,
+        duration: 1.4,
+        ease: "power2.out",
+        scrollTrigger: window.ScrollTrigger
+          ? { trigger: el, start: "top 90%", once: true }
+          : undefined,
+        onUpdate: () => {
+          el.textContent = `${Math.round(obj.val)}${suffix}`;
+        }
+      });
+    });
+  }
+
+  // =========================================================
+  // 5. DEMO-STREIFEN & MOBILES MENÜ
+  // =========================================================
   const demoStrip = document.getElementById("demoStrip");
   const closeDemoStrip = document.getElementById("closeDemoStrip");
   if (closeDemoStrip && demoStrip) {
@@ -29,7 +157,6 @@
     });
   }
 
-  // 3. Mobiles Menü
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
   if (menuToggle && mobileMenu) {
@@ -49,55 +176,50 @@
     });
   }
 
-  // 4. Interaktiver Leistungs-Index (Sticky Preview + Accordion)
+  // =========================================================
+  // 6. INTERAKTIVER LEISTUNGS-INDEX (geschaeftsfelder.html)
+  // =========================================================
   const serviceMedia = {
     packaging: {
       img: "./assets/service-packaging.jpg",
-      alt: "Symbolbild Seemäßige Verpackung",
-      left: "ABB. 02 — SEEMÄSSIGE VERPACKUNG (SYMBOLBILD)",
+      alt: "Symbolbild Seemäßige Exportverpackung",
+      left: "ABB. 01 — SEEMÄSSIGE VERPACKUNG (SYMBOLBILD)",
       right: "ISPM 15"
     },
     stevedoring: {
       img: "./assets/service-stevedoring.jpg",
       alt: "Symbolbild Stauerei und Schwergutumschlag",
-      left: "ABB. 03 — STAUEREI & PROJEKTUMSCHLAG (SYMBOLBILD)",
+      left: "ABB. 02 — STAUEREI & PROJEKTUMSCHLAG (SYMBOLBILD)",
       right: "SCHWERGUT"
     },
     lashing: {
       img: "./assets/service-lashing.jpg",
       alt: "Symbolbild Ladungssicherung und Laschen",
-      left: "ABB. 04 — LADUNGSSICHERUNG & LASCHEN (SYMBOLBILD)",
+      left: "ABB. 03 — LADUNGSSICHERUNG & LASCHEN (SYMBOLBILD)",
       right: "SEAFASTENING"
     },
-    rental: {
-      img: null,
-      left: "ABB. 05 — MIETTECHNIK & EQUIPMENT",
-      right: "PLATZHALTER"
+    offshore: {
+      img: "./assets/hero-port.jpg",
+      alt: "Symbolbild Hafenterminal Offshore",
+      left: "ABB. 04 — OFFSHORE & SONDERPROJEKTE (SYMBOLBILD)",
+      right: "24/7 EINSATZ"
     }
   };
 
   const previewImg = document.getElementById("previewImg");
-  const previewSchematic = document.getElementById("previewSchematic");
   const previewCaption = document.getElementById("previewCaption");
   const indexRows = document.querySelectorAll(".index-row");
 
   const updatePreview = (key) => {
     const item = serviceMedia[key];
-    if (!item || !previewCaption) return;
-    if (item.img && previewImg && previewSchematic) {
-      previewSchematic.hidden = true;
-      previewImg.hidden = false;
-      if (previewImg.getAttribute("src") !== item.img) {
-        previewImg.style.opacity = "0.25";
-        setTimeout(() => {
-          previewImg.src = item.img;
-          previewImg.alt = item.alt;
-          previewImg.style.opacity = "1";
-        }, 90);
-      }
-    } else if (previewImg && previewSchematic) {
-      previewImg.hidden = true;
-      previewSchematic.hidden = false;
+    if (!item || !previewImg || !previewCaption) return;
+    if (previewImg.getAttribute("src") !== item.img) {
+      previewImg.style.opacity = "0.2";
+      setTimeout(() => {
+        previewImg.src = item.img;
+        previewImg.alt = item.alt;
+        previewImg.style.opacity = "1";
+      }, 90);
     }
     previewCaption.innerHTML = `<span>${item.left}</span><span>${item.right}</span>`;
   };
@@ -121,7 +243,6 @@
           const ic = r.querySelector(".index-row__icon");
           if (ic) ic.textContent = "+";
         });
-
         if (!alreadyOpen) {
           row.classList.add("is-open");
           trigger.setAttribute("aria-expanded", "true");
@@ -133,7 +254,9 @@
     }
   });
 
-  // 5. Technische Spezifikations-Matrix (Einsatzspektrum)
+  // =========================================================
+  // 7. TECHNISCHE MATRIX (geschaeftsfelder.html)
+  // =========================================================
   const matrixData = {
     offshore: {
       code: "DATENBLATT // 01-OFFSHORE",
@@ -173,37 +296,52 @@
     }
   };
 
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const mCode = document.getElementById("mCode");
-  const mTitle = document.getElementById("mTitle");
-  const mDesc = document.getElementById("mDesc");
-  const mShips = document.getElementById("mShips");
-  const mTasks = document.getElementById("mTasks");
-  const mArea = document.getElementById("mArea");
-  const mDoc = document.getElementById("mDoc");
+  const filterBtns = document.querySelectorAll(".filter-btn[data-matrix]");
+  if (filterBtns.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = matrixData[btn.dataset.matrix];
+        if (!item) return;
+        filterBtns.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = matrixData[btn.dataset.matrix];
-      if (!item) return;
-      filterBtns.forEach((b) => {
-        b.classList.remove("is-active");
-        b.setAttribute("aria-selected", "false");
+        document.getElementById("mCode").textContent = item.code;
+        document.getElementById("mTitle").textContent = item.title;
+        document.getElementById("mDesc").textContent = item.desc;
+        document.getElementById("mShips").textContent = item.ships;
+        document.getElementById("mTasks").textContent = item.tasks;
+        document.getElementById("mArea").textContent = item.area;
+        document.getElementById("mDoc").textContent = item.doc;
       });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-selected", "true");
-
-      mCode.textContent = item.code;
-      mTitle.textContent = item.title;
-      mDesc.textContent = item.desc;
-      mShips.textContent = item.ships;
-      mTasks.textContent = item.tasks;
-      mArea.textContent = item.area;
-      mDoc.textContent = item.doc;
     });
-  });
+  }
 
-  // 6. Typografisches Job-Board & Kurzbewerbung
+  // =========================================================
+  // 8. MIETTECHNIK FILTER (miettechnik.html)
+  // =========================================================
+  const fleetBtns = document.querySelectorAll(".filter-btn[data-fleet]");
+  const fleetCards = document.querySelectorAll("[data-fleet-cat]");
+  if (fleetBtns.length && fleetCards.length) {
+    fleetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.fleet;
+        fleetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        fleetCards.forEach((card) => {
+          const match = cat === "alle" || card.dataset.fleetCat === cat;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
+  // =========================================================
+  // 9. JOB-BOARD & 60-SEKUNDEN-BEWERBUNG (karriere.html)
+  // =========================================================
   const jobRows = document.querySelectorAll(".job-row");
   const selectedRoleText = document.getElementById("selectedRoleText");
   let selectedRole = "Hafenarbeiter / Quereinsteiger (m/w/d)";
@@ -226,13 +364,15 @@
   if (careerForm && careerStatus) {
     careerForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      careerStatus.textContent = `✓ Demo-Test erfolgreich („${selectedRole}“). In der Live-Website landet diese Anfrage direkt in Ihrem Postfach.`;
+      careerStatus.textContent = `✓ Demo-Test erfolgreich („${selectedRole}“). In der Live-Website landet diese Kurzbewerbung direkt im Postfach Ihrer Personalabteilung.`;
       careerStatus.classList.add("is-done");
       careerForm.reset();
     });
   }
 
-  // 7. 3-Schritt Projektanfrage-Blatt (Inline-Bestätigung)
+  // =========================================================
+  // 10. 3-SCHRITT PROJEKTANFRAGE (kontakt.html)
+  // =========================================================
   const wizard = document.getElementById("projectWizard");
   const wizardConfirm = document.getElementById("wizardConfirm");
   const wizardConfirmText = document.getElementById("wizardConfirmText");
@@ -264,7 +404,7 @@
       const location = fd.get("location") || "Ostseehafen";
       panes.forEach((p) => p.classList.remove("is-active"));
       if (wizardConfirm && wizardConfirmText) {
-        wizardConfirmText.textContent = `Gewählter Bereich: ${service} (${location}). In der fertigen Website erhalten Sie diese vorqualifizierte Anfrage strukturiert per E-Mail – DSGVO-konform und ohne Umwege.`;
+        wizardConfirmText.textContent = `Gewählt: ${service} (${location}). In der fertigen Website erhalten Sie diese vorqualifizierte B2B-Anfrage strukturiert per E-Mail – DSGVO-konform und ohne Umwege.`;
         wizardConfirm.hidden = false;
       }
       wizard.reset();
@@ -275,7 +415,9 @@
     }
   }
 
-  // 8. 2-Klick-Karte & Footer-Hinweis
+  // =========================================================
+  // 11. 2-KLICK-KARTE & FOOTER-HINWEISE
+  // =========================================================
   const mapToggleBtn = document.getElementById("mapToggleBtn");
   const mapFeedback = document.getElementById("mapFeedback");
   if (mapToggleBtn && mapFeedback) {
