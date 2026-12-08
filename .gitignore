@@ -1,0 +1,11 @@
+# Sensible Akquise-, Kunden- & Postkartendaten NIEMALS oeffentlich pushen!
+local_outreach/
+postkarten/
+*.csv
+*.xlsx
+image_prompts.json
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
