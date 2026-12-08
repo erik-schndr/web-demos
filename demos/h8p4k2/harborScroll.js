@@ -76,6 +76,8 @@
       offsetY = 0;
     }
 
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
   };
 
