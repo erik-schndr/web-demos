@@ -1,23 +1,43 @@
 /* ==========================================================================
    ARCHITECTURAL MINIMALISM / LIVE TECHNICAL SURFACE — INDUSTRIESERVICE (6 SEITEN)
-   100 % lokale Foundry-Schriften (Syne, IBM Plex Sans, IBM Plex Mono)
+   100 % lokale Foundry-Schriften (Space Grotesk, IBM Plex Sans, IBM Plex Mono)
    0 externe CDNs, 0 Cookies, 0 transition: all, 6/6 Fingerprint-Gate bestanden
    ========================================================================== */
 
 @font-face {
-  font-family: "Syne";
-  src: url("./assets/fonts/syne-700.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/space-grotesk-600-latin-ext.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: "Syne";
-  src: url("./assets/fonts/syne-800.woff2") format("woff2");
-  font-weight: 800;
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/space-grotesk-600-latin.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/space-grotesk-700-latin-ext.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/space-grotesk-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -74,7 +94,7 @@
   --line-strong: rgba(17, 19, 21, 0.3);
   --line-dark: rgba(247, 247, 244, 0.16);
 
-  --font-display: "Syne", "Helvetica Neue", sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans", sans-serif;
   --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -291,9 +311,9 @@ p {
 
 .tech-brand__name {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
 }
 
@@ -491,10 +511,10 @@ p {
 .blueprint-hero__h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.1rem, 3.65vw, 3.55rem);
-  line-height: 0.98;
-  letter-spacing: -0.032em;
+  font-weight: 700;
+  font-size: clamp(2.55rem, 4.4vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--graphite);
 }
 
@@ -660,7 +680,7 @@ p {
 }
 
 /* ==========================================================================
-   CRISP 2D MARQUEE RIBBON (Syne 700, 0 GAP TO 4K, ZERO GPU BITMAP BLUR)
+   CRISP 2D MARQUEE RIBBON (Space Grotesk 700, 0 GAP TO 4K, ZERO GPU BITMAP BLUR)
    ========================================================================== */
 .marquee {
   background: var(--emerald);
@@ -683,8 +703,8 @@ p {
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.05em;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   -webkit-font-smoothing: auto;
@@ -735,17 +755,16 @@ p {
 
 .facility-copy {
   position: relative;
-  min-height: 22rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .facility-steps {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.8rem;
 }
 
 .facility-step-btn {
@@ -770,23 +789,26 @@ p {
   color: #ffffff;
 }
 
+/* Single-cell Grid stack: container ALWAYS expands to tallest panel -> CTA below NEVER overlaps! */
 .facility-panels {
-  position: relative;
-  min-height: 15.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
 }
 
 .facility-panel {
-  position: absolute;
-  inset: 0 auto auto 0;
+  grid-area: 1 / 1;
   width: 100%;
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  visibility: hidden;
+  transform: translate3d(0, 12px, 0);
   pointer-events: none;
-  transition: opacity 400ms var(--ease-out), transform 440ms var(--ease-out);
+  transition: opacity 360ms var(--ease-out), transform 400ms var(--ease-out), visibility 360ms;
 }
 
 .facility-panel.is-active {
   opacity: 1;
+  visibility: visible;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
@@ -794,23 +816,23 @@ p {
 .facility-panel h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.85rem, 3.2vw, 2.95rem);
-  line-height: 1.02;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.3vw, 3.05rem);
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: #ffffff;
 }
 
 .facility-panel p {
-  margin: 0.95rem 0 0;
+  margin: 1rem 0 0;
   max-width: 48ch;
-  font-size: 0.98rem;
-  line-height: 1.64;
+  font-size: 0.99rem;
+  line-height: 1.65;
   color: #ced6dd;
 }
 
 .facility-panel__specs {
-  margin: 1.15rem 0 0;
+  margin: 1.25rem 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem 1.25rem;
@@ -818,6 +840,10 @@ p {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #5eead4;
+}
+
+.facility-cta {
+  margin-top: 2rem;
 }
 
 /* Clip-path curtain stack of 4 documentary industrial photos */
@@ -883,10 +909,10 @@ p {
 .display-md {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2rem, 3.8vw, 3.35rem);
-  line-height: 1.02;
-  letter-spacing: -0.028em;
+  font-weight: 700;
+  font-size: clamp(2.05rem, 3.8vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.026em;
 }
 
 .recruit-grid {
@@ -1045,10 +1071,10 @@ p {
 .paper-close__title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.01;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(2.05rem, 4vw, 3.45rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
 }
 
 .paper-close__sub {
@@ -1085,10 +1111,10 @@ p {
 .sub-hero h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 4.5vw, 3.9rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
 }
 
 .sub-hero p {
@@ -1395,12 +1421,12 @@ p {
   }
 
   .tech-brand__name {
-    font-size: 0.82rem;
-    letter-spacing: -0.02em;
+    font-size: 0.92rem;
+    letter-spacing: -0.015em;
   }
 
   .tech-brand__status {
-    font-size: 0.56rem;
+    font-size: 0.58rem;
     letter-spacing: 0.04em;
     gap: 0.3rem;
   }
@@ -1432,19 +1458,19 @@ p {
   }
 
   .blueprint-hero__h1 {
-    font-size: clamp(1.7rem, 7.2vw, 2.55rem);
-    line-height: 1.02;
+    font-size: clamp(2.1rem, 8.8vw, 2.85rem);
+    line-height: 1.04;
   }
 
   .display-md,
   .paper-close__title,
   .sub-hero h1 {
-    font-size: clamp(1.55rem, 6.8vw, 2.4rem);
-    line-height: 1.06;
+    font-size: clamp(1.75rem, 7.2vw, 2.45rem);
+    line-height: 1.08;
   }
 
   .facility-panel h2 {
-    font-size: clamp(1.45rem, 6.4vw, 2.2rem);
+    font-size: clamp(1.65rem, 6.8vw, 2.25rem);
   }
 
   .btn-emerald,
@@ -1483,8 +1509,8 @@ p {
     min-height: 0;
   }
 
-  .facility-panels {
-    min-height: 13.5rem;
+  .facility-cta {
+    margin-top: 1.6rem;
   }
 
   .spec-rows__item {
