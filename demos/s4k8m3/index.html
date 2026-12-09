@@ -1,30 +1,16 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-time="morning">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="description" content="Unverbindlicher Design-Entwurf im ruhigen Editorial-Stil für ein Seehotel in der Mecklenburgischen Seenlandschaft.">
-  <title>[IHR SEEHOTEL] — Unverbindlicher Design-Entwurf</title>
+  <meta name="description" content="Ruhiges Frühstückshotel in direkter Seelage mit hellen Seeblick-Zimmern, Aufzug und persönlicher Direktbuchung.">
+  <title>[IHR SEEHOTEL] | Frühstückshotel direkt am Seeufer</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./home.css">
 </head>
-<body>
-  <!-- Ruhiger Opening-Curtain -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader__top mono">
-      <span>[IHR SEEHOTEL] // DESIGN-VORSCHAU</span>
-      <span>MECKLENBURGISCHE SEENLANDSCHAFT</span>
-    </div>
-    <div class="preloader__center">
-      <p class="preloader__title">Am Ufer <em>der Ruhe.</em></p>
-      <div class="preloader__bar"><div class="preloader__fill" id="preloaderFill"></div></div>
-    </div>
-    <div class="preloader__bottom mono">
-      <span>UNVERBINDLICHER ENTWURF &middot; ERIK SCHNEIDER</span>
-      <span id="preloaderPct">000%</span>
-    </div>
-  </div>
-
+<body class="is-home">
+  <!-- Seitenwechsel-Vorhang (für sanfte Übergänge zu allen 5 Unterseiten) -->
   <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
   <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
 
@@ -35,12 +21,12 @@
         <span class="brass-dot" aria-hidden="true"></span>
         ENTWURF // UNVERBINDLICHE VORSCHAU &middot; BEISPIELTEXTE &amp; SYMBOLBILDER &middot; ERIK SCHNEIDER
       </p>
-      <button type="button" class="demo-strip__close mono" id="closeDemoStrip">[SCHLIESSEN &times;]</button>
+      <button type="button" class="demo-strip__close mono" id="closeDemoStrip">Schließen</button>
     </div>
   </div>
 
-  <!-- Navigation -->
-  <header class="masthead masthead--over-hero" id="masthead">
+  <!-- Helle Warm-Ivory Hairline-Navigation -->
+  <header class="masthead" id="masthead">
     <div class="wrap masthead__inner">
       <a href="./index.html" class="brand-lockup" aria-label="Startseite">
         <span class="brand-name">[IHR SEEHOTEL]</span>
@@ -53,225 +39,317 @@
         <a href="./fruehstueck.html">Frühstück &amp; Service</a>
         <a href="./region.html">See &amp; Region</a>
         <a href="./anreise.html">Über uns &amp; Anreise</a>
-        <a href="./anfrage.html" class="btn-editorial">Direkt anfragen</a>
+        <a href="./anfrage.html" class="btn-pine">
+          Direkt anfragen
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+        </a>
       </nav>
 
-      <button type="button" class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">MENÜ +</button>
+      <button type="button" class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menü</button>
     </div>
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="wrap mobile-menu__inner">
-        <a href="./index.html"><span>Start</span><span class="mono">01</span></a>
-        <a href="./zimmer.html"><span>Zimmer &amp; Preise</span><span class="mono">02</span></a>
-        <a href="./fruehstueck.html"><span>Frühstück &amp; Service</span><span class="mono">03</span></a>
-        <a href="./region.html"><span>See &amp; Region</span><span class="mono">04</span></a>
-        <a href="./anreise.html"><span>Über uns &amp; Anreise</span><span class="mono">05</span></a>
-        <a href="./anfrage.html" class="btn-editorial btn-editorial--full">Zimmer direkt anfragen</a>
+        <a href="./index.html"><span>Startseite</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./zimmer.html"><span>Zimmer &amp; Preise</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./fruehstueck.html"><span>Frühstück &amp; Service</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./region.html"><span>See &amp; Region</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./anreise.html"><span>Über uns &amp; Anreise</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./anfrage.html" class="btn-brass">Direkt anfragen</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- =========================================================
-         0-EUR SCROLL APERTURE CINEMA HERO (2-SZENEN-ÜBERGANG)
-         ========================================================= -->
-    <section class="lake-stage" id="lakeStage" aria-label="Interaktive Seehotel-Vorschau">
-      <div class="lake-sticky">
-        <div class="aperture-frame" id="apertureFrame">
-          <img src="./assets/hero-lake.jpg" alt="Symbolbild Sonnenaufgang über einem ruhigen See mit Holzsteg" class="aperture-img" id="lakeImg" loading="eager">
-          <img src="./assets/room-lakeview.jpg" alt="Symbolbild eines hellen Hotelzimmers mit direktem Seeblick" class="aperture-img aperture-img--room" id="roomImg" loading="eager">
+    <!-- =====================================================================
+         BEAT 1: DIMENSIONAL 3-PLANE MORNING PIER HERO (SCHRIFT HINTER WALDUFER)
+         ===================================================================== -->
+    <section class="lake-hero" id="lakeHero" aria-label="Frühstückshotel in direkter Uferlage">
+      <div class="lake-hero__sticky">
+        <!-- Ebene 1: Ruhiger Morgenhimmel -->
+        <div class="lake-plane lake-plane--sky" aria-hidden="true">
+          <img src="./assets/hero-lake-sky.webp" alt="" width="1344" height="756" fetchpriority="high">
         </div>
-        <div class="aperture-scrim" aria-hidden="true"></div>
 
-        <div class="lake-hud">
-          <div class="wrap lake-hud__top">
-            <div class="hud-meta mono">
-              <strong id="hudPhase">01 // MORGENLICHT AM SEE</strong> &middot; <span id="hudSplinePct">000%</span>
-            </div>
-            <div class="hud-dots" aria-label="Kapitel wählen">
-              <button type="button" class="hud-dot-btn is-active" title="Morgenlicht am See">01</button>
-              <button type="button" class="hud-dot-btn" title="Zimmer mit Seeblick">02</button>
-              <button type="button" class="hud-dot-btn" title="Direkt buchen">03</button>
-            </div>
-          </div>
+        <!-- Ebene 2: Große Kursiv-Serife HINTER Baumlinie und Holzsteg -->
+        <div class="lake-hero__backdrop" aria-hidden="true">
+          <p class="lake-hero__monolith">Am Ufer <em>der Ruhe.</em></p>
+        </div>
 
-          <div class="wrap">
-            <div class="lake-chapters">
-              <!-- Kapitel 01 -->
-              <div class="lake-chapter is-active">
-                <h1 class="hero-serif-xl">
-                  Am Ufer<br>
-                  <em>der Ruhe.</em>
-                </h1>
-                <p class="hero-subcopy">
-                  Ankommen, durchatmen, aufs Wasser schauen: Ihr persönliches Frühstückshotel in direkter Seelage – ruhig, herzlich und ideal für erholsame Tage im Norden.
-                </p>
-                <div class="hero-cta-row">
-                  <a href="./anfrage.html" class="btn-editorial btn-editorial--brass">Zimmer direkt anfragen</a>
-                  <a href="./zimmer.html" class="btn-editorial btn-editorial--ghost">Zimmer entdecken</a>
-                </div>
-              </div>
+        <!-- Ebene 3: Freigestellter See, Waldufer, Holzsteg & Schilf (echter Alpha-Kanal) -->
+        <div class="lake-plane lake-plane--fg" aria-hidden="true">
+          <img src="./assets/hero-lake-fg.webp" alt="" width="1344" height="756" fetchpriority="high">
+        </div>
 
-              <!-- Kapitel 02 -->
-              <div class="lake-chapter">
-                <div class="chapter-plate">
-                  <span class="chapter-plate__kicker mono">02 // ZIMMER MIT WEITBLICK</span>
-                  <h2>Aufwachen mit Blick aufs Wasser.</h2>
-                  <p>
-                    Helle Einzel- und Doppelzimmer, großteils mit direktem Seepanorama, Aufzug im Haus, kostenfreiem WLAN und liebevoller Ausstattung für entspannte Tage.
-                  </p>
-                  <div class="chapter-plate__foot mono">
-                    <span>EINZEL- &amp; DOPPELZIMMER &middot; BARRIEREARM</span>
-                    <a href="./zimmer.html">ZIMMER ANSEHEN &rarr;</a>
-                  </div>
-                </div>
-              </div>
+        <!-- Gezielter Eck-Scrim unten links, See & Himmel bleiben klar -->
+        <div class="lake-hero__scrim" aria-hidden="true"></div>
 
-              <!-- Kapitel 03 -->
-              <div class="lake-chapter">
-                <div class="chapter-plate">
-                  <span class="chapter-plate__kicker mono">03 // DIREKTBUCHUNG OHNE UMWEGE</span>
-                  <h2>Persönlich anfragen statt über Buchungsportale.</h2>
-                  <p>
-                    In weniger als einer Minute senden Gäste ihren Wunschtermin direkt vom Smartphone an Ihr Haus – klar, unverbindlich und ohne hohe Portalprovisionen.
-                  </p>
-                  <div class="chapter-plate__foot mono">
-                    <span>DIREKTER KONTAKT ZUM GASTGEBER</span>
-                    <a href="./anfrage.html">ANFRAGE TESTEN &rarr;</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="lake-scroll-cue mono">
-              <span>SANFT SCROLLEN FÜR FENSTER-ÖFFNUNG &darr;</span>
-              <span>SYMBOLBILDER &middot; 100% DSGVO-KONFORM</span>
+        <!-- Ebene 4: Five-Second-Filter & einheitlicher Direktbuchungs-CTA -->
+        <div class="wrap lake-hero__hud">
+          <div class="lake-hero__content">
+            <h1 class="lake-hero__h1">Persönliches Frühstückshotel direkt am Seeufer.</h1>
+            <p class="lake-hero__sub">
+              Helle Einzel- und Doppelzimmer mit weitem Blick aufs Wasser, Aufzug im Haus und ruhige Abende ohne Restauranttrubel. Ideal für erholsame Tage im Norden.
+            </p>
+            <div class="lake-hero__actions">
+              <a href="./anfrage.html" class="btn-brass">
+                Direkt anfragen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+              <a href="./zimmer.html" class="btn-ghost-light">
+                Zimmer ansehen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
             </div>
           </div>
         </div>
+
+        <span class="lake-hero__credit mono">Symbolbild &middot; Ufersteg am Morgen</span>
       </div>
     </section>
 
-    <!-- Kinetisches Editorial-Band (2 nahtlose Spuren) -->
+    <!-- Nahtloses 2-Spur-Editorial-Band (0 Lücke bis 4K, läuft auch unter Windows Reduced Motion) -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Direkte Uferlage</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Zimmer mit Seeblick</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Frühstück am Wasser</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Ruhe &amp; Natur</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Rad- &amp; Wanderwege direkt ab Haus</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Persönliche Direktbuchung</span>
-        <span class="marquee__sep">&loz;</span>
+        <span>Direkte Uferlage</span><span class="marquee__sep">&loz;</span>
+        <span>Zimmer mit Seeblick</span><span class="marquee__sep">&loz;</span>
+        <span>Frühstück am Wasser</span><span class="marquee__sep">&loz;</span>
+        <span>Aufzug &amp; barrierearme Zimmer</span><span class="marquee__sep">&loz;</span>
+        <span>Radwege ab Haustür</span><span class="marquee__sep">&loz;</span>
+        <span>Persönliche Direktbuchung</span><span class="marquee__sep">&loz;</span>
+        <span>Direkte Uferlage</span><span class="marquee__sep">&loz;</span>
+        <span>Zimmer mit Seeblick</span><span class="marquee__sep">&loz;</span>
+        <span>Frühstück am Wasser</span><span class="marquee__sep">&loz;</span>
+        <span>Aufzug &amp; barrierearme Zimmer</span><span class="marquee__sep">&loz;</span>
+        <span>Radwege ab Haustür</span><span class="marquee__sep">&loz;</span>
+        <span>Persönliche Direktbuchung</span><span class="marquee__sep">&loz;</span>
       </div>
       <div class="marquee__track">
-        <span>Direkte Uferlage</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Zimmer mit Seeblick</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Frühstück am Wasser</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Ruhe &amp; Natur</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Rad- &amp; Wanderwege direkt ab Haus</span>
-        <span class="marquee__sep">&loz;</span>
-        <span>Persönliche Direktbuchung</span>
-        <span class="marquee__sep">&loz;</span>
+        <span>Direkte Uferlage</span><span class="marquee__sep">&loz;</span>
+        <span>Zimmer mit Seeblick</span><span class="marquee__sep">&loz;</span>
+        <span>Frühstück am Wasser</span><span class="marquee__sep">&loz;</span>
+        <span>Aufzug &amp; barrierearme Zimmer</span><span class="marquee__sep">&loz;</span>
+        <span>Radwege ab Haustür</span><span class="marquee__sep">&loz;</span>
+        <span>Persönliche Direktbuchung</span><span class="marquee__sep">&loz;</span>
+        <span>Direkte Uferlage</span><span class="marquee__sep">&loz;</span>
+        <span>Zimmer mit Seeblick</span><span class="marquee__sep">&loz;</span>
+        <span>Frühstück am Wasser</span><span class="marquee__sep">&loz;</span>
+        <span>Aufzug &amp; barrierearme Zimmer</span><span class="marquee__sep">&loz;</span>
+        <span>Radwege ab Haustür</span><span class="marquee__sep">&loz;</span>
+        <span>Persönliche Direktbuchung</span><span class="marquee__sep">&loz;</span>
       </div>
     </div>
 
-    <!-- Ruhiges Gastgeber-Intro (Asymmetrisches Editorial-Split) -->
-    <section class="band">
-      <div class="wrap editorial-split">
-        <div class="gsap-reveal">
-          <span class="kicker mono">01 // DAS HAUS AM SEE</span>
-          <h2 class="serif-md">Kein Trubel.<br>Nur Wasser, Licht &amp; <em>guter Schlaf.</em></h2>
-          <p class="lead" style="margin-top: 1.15rem;">
-            Ein kleines, familiär geführtes Haus direkt am Ufer überzeugt durch Atmosphäre statt Massentourismus. Morgens erwartet Gäste ein reichhaltiges Frühstücksbuffet mit Blick ins Grüne – abends kehrt angenehme Ruhe ein.
-          </p>
-
-          <dl class="line-list">
-            <div class="line-row">
-              <dt class="line-row__key mono">ZIMMER</dt>
-              <dd class="line-row__val">Einzel-, Doppel- &amp; barrierearme Zimmer mit Aufzug</dd>
-            </div>
-            <div class="line-row">
-              <dt class="line-row__key mono">FRÜHSTÜCK</dt>
-              <dd class="line-row__val">Saisonales Frühstücksbuffet in ruhiger Atmosphäre</dd>
-            </div>
-            <div class="line-row">
-              <dt class="line-row__key mono">LAGE</dt>
-              <dd class="line-row__val">Direkt am Seeufer &middot; ideal für Radtouren &amp; Ausflüge</dd>
-            </div>
-          </dl>
-        </div>
-
-        <figure class="photo-frame gsap-reveal">
-          <div class="photo-frame__box">
-            <img src="./assets/breakfast-lakeside.jpg" alt="Symbolbild Frühstückstisch mit Blick auf den See" loading="lazy">
-          </div>
-          <figcaption class="photo-caption mono">
-            <span>MORGENSTIMMUNG (SYMBOLBILD)</span>
-            <span>PLATZ FÜR IHRE EIGENEN FOTOS</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Mehrseiten-Überblick -->
-    <section class="band band--sand">
+    <!-- =====================================================================
+         BEAT 2: SIGNATURE MOVE — LIVE TAGESLICHT-REGLER & GASTGEBER-EDITORIAL
+         ===================================================================== -->
+    <section class="daylight-section" id="daylightBeat" aria-label="Tageslicht am See und Hausphilosophie">
       <div class="wrap">
-        <div class="gsap-reveal" style="margin-bottom: 2.75rem;">
-          <span class="kicker mono">02 // ALLE BEREICHE AUF EIGENEN SEITEN</span>
-          <h2 class="serif-md">Klar gegliedert für Gäste auf jedem Gerät.</h2>
+        <div class="daylight-bar">
+          <div class="daylight-bar__prompt mono">
+            Lichtstimmung am See: <strong id="daylightStatus">06:30 Morgenlicht über dem See</strong>
+          </div>
+          <div class="daylight-switch" role="group" aria-label="Tageszeit und Lichtstimmung der gesamten Seite umschalten">
+            <button type="button" class="daylight-btn" data-time="morning" aria-pressed="true">
+              <span class="daylight-btn__dot" aria-hidden="true"></span>
+              06:30 Morgenlicht
+            </button>
+            <button type="button" class="daylight-btn" data-time="noon" aria-pressed="false">
+              <span class="daylight-btn__dot" aria-hidden="true"></span>
+              13:00 Sommertag
+            </button>
+            <button type="button" class="daylight-btn" data-time="evening" aria-pressed="false">
+              <span class="daylight-btn__dot" aria-hidden="true"></span>
+              20:15 Abendruhe
+            </button>
+          </div>
         </div>
 
-        <div class="showcase-grid">
-          <a href="./zimmer.html" class="showcase-item gsap-reveal">
-            <div class="photo-frame__box photo-frame__box--wide">
-              <img src="./assets/room-lakeview.jpg" alt="Symbolbild Zimmer mit Seeblick" loading="lazy">
-            </div>
-            <div class="showcase-item__meta mono"><span>SEITE 01</span><span>ZIMMER &amp; PREISE</span></div>
-            <h3>Zimmer mit Seeblick</h3>
-            <p>Alle Zimmerkategorien mit Ausstattungs-Überblick, Barrierefreiheit und transparenter Preisübersicht.</p>
-            <span class="showcase-item__go mono">Zimmer ansehen &rarr;</span>
-          </a>
+        <div class="host-spread">
+          <div>
+            <h2>Kein Trubel. Nur Wasser, Licht und <em>guter Schlaf.</em></h2>
+            <p class="host-spread__lead">
+              Ein kleines, persönlich geführtes Haus direkt am Ufer lebt von Stille statt Massentourismus. Morgens erwartet Sie ein reichhaltiges Frühstücksbuffet mit Blick ins Grüne. Da bewusst kein öffentliches Abendrestaurant im Haus liegt, genießen Sie abends entspannte Ruhe auf Ihrem Zimmer oder am See.
+            </p>
 
-          <a href="./fruehstueck.html" class="showcase-item gsap-reveal">
-            <div class="photo-frame__box photo-frame__box--wide">
-              <img src="./assets/breakfast-lakeside.jpg" alt="Symbolbild Frühstücksbuffet" loading="lazy">
-            </div>
-            <div class="showcase-item__meta mono"><span>SEITE 02</span><span>FRÜHSTÜCK &amp; SERVICE</span></div>
-            <h3>Frühstück &amp; Gastservice</h3>
-            <p>Alles rund um Frühstückszeiten, Parkplätze, WLAN, Aufzug und Tipps für Restaurants in der Umgebung.</p>
-            <span class="showcase-item__go mono">Service entdecken &rarr;</span>
-          </a>
+            <dl class="host-facts">
+              <div class="host-facts__row">
+                <dt class="mono">Zimmer</dt>
+                <dd>Einzel-, Doppel- und barrierearme Zimmer, bequem per Aufzug erreichbar</dd>
+              </div>
+              <div class="host-facts__row">
+                <dt class="mono">Frühstück</dt>
+                <dd>Saisonales Frühstücksbuffet mit Seeblick in entspannter Atmosphäre</dd>
+              </div>
+              <div class="host-facts__row">
+                <dt class="mono">Lage</dt>
+                <dd>Direkt am Uferpfad, ideal für Radrundwege, Ausflüge und Küstentage</dd>
+              </div>
+            </dl>
+          </div>
 
-          <a href="./region.html" class="showcase-item gsap-reveal">
-            <div class="photo-frame__box photo-frame__box--wide">
-              <img src="./assets/region-nature.jpg" alt="Symbolbild Uferpfad am See" loading="lazy">
+          <figure class="host-photo">
+            <div class="host-photo__frame">
+              <img src="./assets/breakfast-lakeside.jpg" alt="Symbolbild Frühstückstisch mit Blick auf den See" width="1024" height="768" loading="lazy">
             </div>
-            <div class="showcase-item__meta mono"><span>SEITE 03</span><span>SEE &amp; REGION</span></div>
-            <h3>Seenlandschaft &amp; Ausflüge</h3>
-            <p>Radwege ab Haustür, Naturerlebnisse am Wasser sowie schnelle Verbindungen zu Kulturstädten und Küste.</p>
-            <span class="showcase-item__go mono">Region erleben &rarr;</span>
-          </a>
+            <figcaption class="mono">
+              <span>Frühstück am Fenster</span>
+              <span>Symbolbild</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Direktbuchungs-Abschlussband -->
-    <section class="band band--pine">
-      <div class="wrap closing-row gsap-reveal">
-        <div>
-          <span class="kicker mono">DIREKT BUCHEN &middot; OHNE PORTALGEBÜHREN</span>
-          <h2 class="serif-md">Wunschtermin in <em>60 Sekunden</em> anfragen.</h2>
+    <!-- =====================================================================
+         BEAT 3: THE ENGINEERED PEAK — ARCHITEKTUR-FENSTER-RÜCKZUG (265vh)
+         Startet im Seepanorama und zieht durch die echten Glasscheiben in das
+         lichtdurchflutete Eichenholz-Zimmer zurück!
+         ===================================================================== -->
+    <section class="window-peak" id="windowPeak" aria-label="Blick aus dem Seeblick-Zimmer über das Wasser">
+      <div class="window-peak__sticky">
+        <!-- Hintergrund: Der See hinter den transparenten Fensterscheiben -->
+        <div class="window-peak__lake" aria-hidden="true">
+          <img src="./assets/hero-lake.jpg" alt="" width="1344" height="756" loading="eager">
         </div>
-        <a href="./anfrage.html" class="btn-editorial btn-editorial--brass">Zur Buchungsanfrage &rarr;</a>
+        <div class="window-peak__tint" aria-hidden="true"></div>
+
+        <!-- Vordergrund: Freigestelltes Seeblick-Zimmer mit echten transparenten Scheiben -->
+        <div class="window-peak__room" aria-hidden="true">
+          <img src="./assets/room-window-fg.webp" alt="" width="1344" height="756" loading="eager">
+        </div>
+
+        <div class="window-peak__scrim" aria-hidden="true"></div>
+
+        <div class="wrap window-peak__overlay">
+          <div class="window-beats">
+            <article class="window-beat is-active">
+              <h2>Aufwachen mit Blick aufs Wasser.</h2>
+              <p>
+                Bodentiefe Fenster, helle Naturmaterialien und der erste Kaffee mit freier Sicht über den morgendlichen See. Alle Kategorien sind ruhig gelegen und klar gegliedert.
+              </p>
+              <a href="./zimmer.html" class="window-beat__link mono">
+                Alle Zimmerkategorien ansehen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </article>
+
+            <article class="window-beat">
+              <h2>Direkt beim Gastgeber anfragen, ohne Portalgebühren.</h2>
+              <p>
+                Nennen Sie Wunschdatum und Zimmerkategorie in weniger als einer Minute direkt vom Smartphone. Sie erhalten eine persönliche Rückmeldung ohne Umweg über Buchungsportale.
+              </p>
+              <a href="./anfrage.html" class="window-beat__link mono">
+                Direkt anfragen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <span class="window-peak__meta mono" id="windowStageLabel">Seeblick-Fenster &middot; Symbolbild</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 4: CHAPTERED FOLIO LEDGER (4 UNTERSEITEN MIT STICKY-VORSCHAU)
+         ===================================================================== -->
+    <section class="folio-ledger" id="folioLedger" aria-label="Weitere Bereiche des Hotels">
+      <div class="wrap">
+        <div class="folio-ledger__head">
+          <h2>Alles Wesentliche für Ihren Aufenthalt am See.</h2>
+          <p>
+            Jeder Bereich hat seine eigene Seite, übersichtlich aufbereitet für die Urlaubsplanung am Desktop und unterwegs am Telefon.
+          </p>
+        </div>
+
+        <div class="ledger-layout">
+          <div class="ledger-list">
+            <a href="./zimmer.html" class="ledger-row is-active" data-preview="zimmer" data-caption="Seeblick-Zimmer · Symbolbild">
+              <div>
+                <h3 class="ledger-row__title">Zimmer &amp; Kategorien</h3>
+                <p class="ledger-row__desc">Seeblick-Doppelzimmer, Komfortzimmer, Einzelzimmer und barrierearme Ausstattung im Überblick.</p>
+              </div>
+              <span class="ledger-row__go mono">
+                Zimmer ansehen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </span>
+            </a>
+
+            <a href="./fruehstueck.html" class="ledger-row" data-preview="fruehstueck" data-caption="Frühstück am Fenster · Symbolbild">
+              <div>
+                <h3 class="ledger-row__title">Frühstück &amp; Hausservice</h3>
+                <p class="ledger-row__desc">Frühstückszeiten, Parkplätze am Haus, Fahrradabstellmöglichkeiten, Aufzug und Restauranttipps in der Nähe.</p>
+              </div>
+              <span class="ledger-row__go mono">
+                Service öffnen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </span>
+            </a>
+
+            <a href="./region.html" class="ledger-row" data-preview="region" data-caption="Uferpfad &amp; Seenlandschaft · Symbolbild">
+              <div>
+                <h3 class="ledger-row__title">See, Radwege &amp; Region</h3>
+                <p class="ledger-row__desc">Direkter Start in Radrundwege am Ufer, Ausflüge in Residenz- und Hansestädte sowie kurze Wege an die Ostsee.</p>
+              </div>
+              <span class="ledger-row__go mono">
+                Region entdecken
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </span>
+            </a>
+
+            <a href="./anreise.html" class="ledger-row" data-preview="anreise" data-caption="Ufersteg am Morgen · Symbolbild">
+              <div>
+                <h3 class="ledger-row__title">Über uns &amp; Anreise</h3>
+                <p class="ledger-row__desc">Anreise per Bahn oder Auto, Check-in-Zeiten, Gastgeber-Vorstellung und datenschutzfreundliche 2-Klick-Karte.</p>
+              </div>
+              <span class="ledger-row__go mono">
+                Anreise prüfen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="ledger-preview">
+            <div class="ledger-preview__frame">
+              <img src="./assets/room-lakeview.jpg" alt="Symbolbild Seeblick-Zimmer" class="ledger-preview__img is-active" data-preview-id="zimmer" width="1344" height="756" loading="lazy">
+              <img src="./assets/breakfast-lakeside.jpg" alt="Symbolbild Frühstückstisch am Fenster" class="ledger-preview__img" data-preview-id="fruehstueck" width="1024" height="768" loading="lazy">
+              <img src="./assets/region-nature.jpg" alt="Symbolbild Uferpfad am See" class="ledger-preview__img" data-preview-id="region" width="1024" height="768" loading="lazy">
+              <img src="./assets/hero-lake.jpg" alt="Symbolbild ruhiger See mit Holzsteg" class="ledger-preview__img" data-preview-id="anreise" width="1344" height="756" loading="lazy">
+            </div>
+            <div class="ledger-preview__caption mono">
+              <span id="ledgerPreviewCaption">Seeblick-Zimmer &middot; Symbolbild</span>
+              <span>Platz für Ihre Originalfotos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 5: RESOLVED DEEP-PINE COLOPHON & DIRECT-BOOKING SLIP
+         ===================================================================== -->
+    <section class="pine-colophon" id="pineColophon" aria-label="Direkte Zimmeranfrage">
+      <div class="grain-layer" aria-hidden="true"></div>
+      <div class="wrap pine-colophon__grid">
+        <div>
+          <h2 class="pine-colophon__title">Wunschtermin in <em>60 Sekunden</em> direkt anfragen.</h2>
+          <p class="pine-colophon__sub">
+            Wählen Sie Reisezeitraum, Zimmerkategorie und Personenzahl direkt in drei klaren Schritten. Ihre Anfrage landet ohne Umwege und ohne Portalgebühren direkt beim Gastgeber.
+          </p>
+        </div>
+
+        <div class="pine-colophon__slip">
+          <ul class="pine-colophon__points">
+            <li>Unverbindliche Verfügbarkeitsprüfung direkt vom Haus</li>
+            <li>Persönliche Antwort statt anonymer Portal-Hotline</li>
+            <li>Komfortabel am Smartphone ausfüllbar</li>
+          </ul>
+          <a href="./anfrage.html" class="btn-brass">
+            Direkt anfragen
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -294,7 +372,7 @@
       </div>
       <div class="footer__bottom mono">
         <span>ENTWURF: ERIK SCHNEIDER &middot; CORMORANT GARAMOND &amp; MANROPE (LOKAL)</span>
-        <button type="button" class="footer-info-btn mono" id="footerInfoBtn">HINWEISE ZUM ENTWURF</button>
+        <button type="button" class="footer-info-btn mono" id="footerInfoBtn">Hinweise zum Entwurf</button>
       </div>
       <div class="footer__disclosure" id="footerDisclosure" hidden>
         <p>Dies ist ein unverbindlicher, nicht öffentlich indexierter (<code>noindex</code>) Design-Entwurf von Erik Schneider. Sämtliche Texte, Preise und Fotos sind allgemeine Platzhalter bzw. Symbolbilder ohne Bezug auf geschützte Originalinhalte.</p>
@@ -302,13 +380,12 @@
     </div>
   </footer>
 
-  <div class="mobile-bar">
-    <a href="./anfrage.html" class="mobile-bar__primary">DIREKT ANFRAGEN</a>
-    <a href="./zimmer.html" class="mobile-bar__secondary">ZIMMER</a>
+  <div class="mobile-bar" aria-label="Schnellaktionen">
+    <a href="./anfrage.html" class="mobile-bar__primary">Direkt anfragen</a>
+    <a href="./zimmer.html" class="mobile-bar__secondary">Zimmer</a>
   </div>
 
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="./home.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>

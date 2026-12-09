@@ -745,7 +745,8 @@ textarea {
   align-items: center;
   gap: 2.25rem;
   padding-right: 2.25rem;
-  min-width: 100%;
+  min-width: max-content;
+  width: max-content;
   animation: marqueeGlide 30s linear infinite;
   will-change: transform;
   font-family: var(--font-serif);
