@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="Industrieeinsatz, Wartungspaket oder Störungsbehebung in 3 Schritten anfragen.">
+  <title>Einsatz anfragen | [IHR INDUSTRIESERVICE]</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Hinweis zum Entwurf">
+    <div class="wrap demo-strip__inner">
+      <p class="mono"><span class="emerald-dot" aria-hidden="true"></span>ENTWURF // UNVERBINDLICHE VORSCHAU &middot; BEISPIELTEXTE &amp; SYMBOLBILDER &middot; ERIK SCHNEIDER</p>
+      <button type="button" class="demo-strip__close mono" id="closeDemoStrip">Schließen</button>
+    </div>
+  </div>
+  <header class="masthead" id="masthead">
+    <div class="wrap masthead__inner">
+      <a href="./index.html" class="tech-brand">
+        <span class="tech-brand__name">[IHR INDUSTRIESERVICE]</span>
+        <span class="tech-brand__status mono"><span class="emerald-dot" aria-hidden="true"></span>Industrie &middot; Logistik &middot; Gebäudetechnik</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Hauptnavigation">
+        <a href="./index.html">Start</a><a href="./leistungen.html">Leistungen</a><a href="./referenzen.html">Referenzen</a><a href="./ueber-uns.html">Über uns</a><a href="./karriere.html">Karriere</a>
+        <a href="./kontakt.html" class="btn-emerald">Einsatz anfragen<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+      </nav>
+      <button type="button" class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menü</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="wrap mobile-menu__inner">
+        <a href="./index.html"><span>Startseite</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./leistungen.html"><span>Leistungen</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./referenzen.html"><span>Referenzen</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./ueber-uns.html"><span>Über uns</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./karriere.html"><span>Karriere</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./kontakt.html" class="btn-emerald">Einsatz anfragen</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="wrap">
+        <h1>Einsatz in 3 Schritten anfragen.</h1>
+        <p>Strukturierte Erfassung für Wartung, Industriemontage, Logistikanlagen oder technisches Gebäudemanagement.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <form class="wizard-box" id="b2bWizard" novalidate>
+          <input type="hidden" id="wizTopic" value="Wartung & Instandhaltung">
+          <div class="wizard-steps mono">
+            <span class="wizard-step is-active">1. Einsatzart</span>
+            <span class="wizard-step">2. Standort &amp; Zeitfenster</span>
+            <span class="wizard-step">3. Ansprechpartner</span>
+          </div>
+
+          <div class="wizard-panel">
+            <h2 class="display-md" style="font-size:1.7rem;">Welchen Bereich betrifft Ihr Anliegen?</h2>
+            <div class="choice-grid">
+              <button type="button" class="choice-btn is-selected" data-choice="Wartung & Instandhaltung">
+                <strong>Wartung &amp; Instandhaltung</strong>
+                <span>Einzeleinsatz oder wiederkehrendes Servicepaket</span>
+              </button>
+              <button type="button" class="choice-btn" data-choice="Maschinen-De- & Remontage">
+                <strong>Maschinen-De- &amp; Remontage</strong>
+                <span>Anlagenverlagerung, Aufbau oder Inbetriebnahme</span>
+              </button>
+              <button type="button" class="choice-btn" data-choice="Logistik & Fördertechnik">
+                <strong>Logistik &amp; Fördertechnik</strong>
+                <span>Rollenbahnen, Sortierer und Lagertechnik</span>
+              </button>
+              <button type="button" class="choice-btn" data-choice="Technisches Gebäudemanagement">
+                <strong>Technisches Gebäudemanagement</strong>
+                <span>Elektrik, Medien und gewerbliche Haustechnik</span>
+              </button>
+            </div>
+            <div class="wizard-actions">
+              <span></span>
+              <button type="button" class="btn-emerald" data-next>Weiter zu Schritt 2<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></button>
+            </div>
+          </div>
+
+          <div class="wizard-panel" hidden>
+            <h2 class="display-md" style="font-size:1.7rem;">Standort &amp; Zeitrahmen</h2>
+            <div class="field-stack" style="margin-top:1rem;">
+              <div class="field"><label class="mono" for="wizLoc">Einsatzort / Region</label><input id="wizLoc" type="text" placeholder="z. B. Industriepark Nord"></div>
+              <div class="field"><label class="mono" for="wizWhen">Gewünschter Zeitraum</label><input id="wizWhen" type="text" placeholder="z. B. kurzfristig / Q2"></div>
+              <div class="field field--full"><label class="mono" for="wizDesc">Kurze Projektbeschreibung</label><textarea id="wizDesc" rows="3" placeholder="Anlagentyp, Umfang oder besondere Sicherheitsvorgaben"></textarea></div>
+            </div>
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-prev>Zurück</button>
+              <button type="button" class="btn-emerald" data-next>Weiter zu Schritt 3<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></button>
+            </div>
+          </div>
+
+          <div class="wizard-panel" hidden>
+            <h2 class="display-md" style="font-size:1.7rem;">Ihre Kontaktdaten</h2>
+            <div class="field-stack" style="margin-top:1rem;">
+              <div class="field"><label class="mono" for="wizCompany">Unternehmen</label><input id="wizCompany" type="text" placeholder="Beispiel Industrie GmbH"></div>
+              <div class="field"><label class="mono" for="wizContact">Telefon oder E-Mail</label><input id="wizContact" type="text" placeholder="06000 000000"></div>
+            </div>
+            <div class="inline-confirm" id="wizConfirm" hidden></div>
+            <div class="wizard-actions">
+              <button type="button" class="btn-ghost" data-prev>Zurück</button>
+              <button type="submit" class="btn-emerald">Anfrage im Demo-Modus testen<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand"><strong>[IHR INDUSTRIESERVICE]</strong><span class="mono">UNVERBINDLICHER DESIGN-ENTWURF &middot; NOINDEX &middot; 0 COOKIES &middot; 100% LOKAL</span></div>
+        <nav class="footer__nav mono" aria-label="Footer-Navigation"><a href="./index.html">Start</a><a href="./leistungen.html">Leistungen</a><a href="./referenzen.html">Referenzen</a><a href="./ueber-uns.html">Über uns</a><a href="./karriere.html">Karriere</a><a href="./kontakt.html">Kontakt</a></nav>
+      </div>
+      <div class="footer__bottom mono"><span>ENTWURF: ERIK SCHNEIDER</span><button type="button" class="footer-info-btn mono" id="footerInfoBtn">Hinweise zum Entwurf</button></div>
+      <div class="footer__disclosure" id="footerDisclosure" hidden><p>Unverbindlicher Design-Entwurf mit Platzhaltertexten und Symbolbildern.</p></div>
+    </div>
+  </footer>
+  <div class="mobile-bar"><a href="./kontakt.html" class="mobile-bar__primary">Einsatz anfragen</a><a href="./karriere.html" class="mobile-bar__secondary">Karriere</a></div>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="Technischer Industrieservice aus einer Hand: Industriemontage, Wartung, Logistik-Fördertechnik und technisches Gebäudemanagement.">
+  <title>[IHR INDUSTRIESERVICE] | Wartung, Montage &amp; Gebäudetechnik</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+  <!-- Transparenz-Streifen -->
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Hinweis zum Entwurf">
+    <div class="wrap demo-strip__inner">
+      <p class="mono">
+        <span class="emerald-dot" aria-hidden="true"></span>
+        ENTWURF // UNVERBINDLICHE VORSCHAU &middot; BEISPIELTEXTE &amp; SYMBOLBILDER &middot; ERIK SCHNEIDER
+      </p>
+      <button type="button" class="demo-strip__close mono" id="closeDemoStrip">Schließen</button>
+    </div>
+  </div>
+
+  <!-- Minimal Technical Masthead -->
+  <header class="masthead" id="masthead">
+    <div class="wrap masthead__inner">
+      <a href="./index.html" class="tech-brand" aria-label="Startseite">
+        <span class="tech-brand__name">[IHR INDUSTRIESERVICE]</span>
+        <span class="tech-brand__status mono">
+          <span class="emerald-dot" aria-hidden="true"></span>
+          Industrie &middot; Logistik &middot; Gebäudetechnik
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Hauptnavigation">
+        <a href="./index.html" class="is-current">Start</a>
+        <a href="./leistungen.html">Leistungen</a>
+        <a href="./referenzen.html">Referenzen</a>
+        <a href="./ueber-uns.html">Über uns</a>
+        <a href="./karriere.html">Karriere</a>
+        <a href="./kontakt.html" class="btn-emerald">
+          Einsatz anfragen
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+        </a>
+      </nav>
+
+      <button type="button" class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menü</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="wrap mobile-menu__inner">
+        <a href="./index.html"><span>Startseite</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./leistungen.html"><span>Leistungen &amp; Servicepakete</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./referenzen.html"><span>Referenzen &amp; Standards</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./ueber-uns.html"><span>Über uns &amp; Anfahrt</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./karriere.html"><span>Karriere (60-Sek.-Bewerbung)</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./kontakt.html" class="btn-emerald">Einsatz anfragen</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         BEAT 1: ARCHITECTURAL BLUEPRINT HERO + LIVE 3-ZONE FACILITY SCHEMATIC
+         ===================================================================== -->
+    <section class="blueprint-hero" id="blueprintHero" aria-label="Technischer Industrieservice und Anlagenwartung">
+      <div class="wrap blueprint-hero__grid">
+        <div>
+          <h1 class="blueprint-hero__h1">
+            Wartung.<br>
+            Montage.<br>
+            <span>Betriebssicher.</span>
+          </h1>
+          <p class="blueprint-hero__sub">
+            Technischer Dienstleister für Industrie, Logistikzentren und gewerbliches Gebäudemanagement. Von der einzelnen Maschinenwartung bis zum langfristigen Servicepaket aus einer Hand.
+          </p>
+          <div class="blueprint-hero__actions">
+            <a href="./kontakt.html" class="btn-emerald">
+              Einsatz anfragen
+              <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+            </a>
+            <a href="./leistungen.html" class="btn-ghost">
+              Leistungsspektrum öffnen
+              <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- SIGNATURE MOVE: Interaktives 3-Zonen-Anlagenschema -->
+        <div class="plant-console" aria-label="Interaktives Anlagenschema">
+          <div class="plant-console__top mono">
+            <strong id="plantZoneCode">ZONE A &middot; ENERGIE &amp; STEUERUNG</strong>
+            <span>INTERAKTIVES SCHEMA</span>
+          </div>
+
+          <div class="plant-svg-wrap">
+            <svg class="plant-svg" viewBox="0 0 500 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematische Darstellung von Elektrotechnik, Maschinenmontage und Gebäudetechnik">
+              <!-- Grundraster -->
+              <line x1="16" y1="205" x2="484" y2="205" stroke="rgba(247,247,244,0.16)" stroke-width="1"/>
+
+              <!-- Zone A: Energie & Schaltschrank -->
+              <g class="plant-zone is-active" data-zone="elektro">
+                <rect class="zone-box" x="20" y="22" width="136" height="162" rx="2"/>
+                <path class="zone-route" d="M156 100 H182"/>
+                <rect x="44" y="54" width="88" height="94" fill="none" stroke="rgba(247,247,244,0.4)" stroke-width="1.2"/>
+                <line x1="56" y1="76" x2="120" y2="76" stroke="#26b89f" stroke-width="1.5"/>
+                <line x1="56" y1="98" x2="120" y2="98" stroke="rgba(247,247,244,0.4)" stroke-width="1.2"/>
+                <line x1="56" y1="120" x2="104" y2="120" stroke="rgba(247,247,244,0.4)" stroke-width="1.2"/>
+                <circle cx="114" cy="120" r="4" fill="#26b89f"/>
+                <text x="32" y="42">A / ELEKTRO</text>
+              </g>
+
+              <!-- Zone B: Maschinen & Fördertechnik -->
+              <g class="plant-zone" data-zone="montage">
+                <rect class="zone-box" x="182" y="22" width="136" height="162" rx="2"/>
+                <path class="zone-route" d="M318 100 H344"/>
+                <rect x="204" y="76" width="92" height="50" fill="none" stroke="rgba(247,247,244,0.42)" stroke-width="1.2"/>
+                <circle cx="222" cy="144" r="10" fill="none" stroke="#26b89f" stroke-width="1.4"/>
+                <circle cx="250" cy="144" r="10" fill="none" stroke="rgba(247,247,244,0.42)" stroke-width="1.2"/>
+                <circle cx="278" cy="144" r="10" fill="none" stroke="#26b89f" stroke-width="1.4"/>
+                <line x1="202" y1="154" x2="298" y2="154" stroke="rgba(247,247,244,0.42)" stroke-width="1.2"/>
+                <text x="194" y="42">B / MONTAGE</text>
+              </g>
+
+              <!-- Zone C: Technisches Gebäudemanagement -->
+              <g class="plant-zone" data-zone="gebaeude">
+                <rect class="zone-box" x="344" y="22" width="136" height="162" rx="2"/>
+                <path class="zone-route" d="M368 148 V78 H456 V148"/>
+                <path d="M388 148 V98 H436 V148" fill="none" stroke="rgba(247,247,244,0.42)" stroke-width="1.2"/>
+                <circle cx="412" cy="78" r="6" fill="#161a1e" stroke="#26b89f" stroke-width="1.6"/>
+                <line x1="364" y1="148" x2="462" y2="148" stroke="rgba(247,247,244,0.42)" stroke-width="1.2"/>
+                <text x="356" y="42">C / GEBÄUDE</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="plant-tabs" role="group" aria-label="Anlagenzone wählen">
+            <button type="button" class="plant-tab is-active" data-zone="elektro" aria-pressed="true">Elektro</button>
+            <button type="button" class="plant-tab" data-zone="montage" aria-pressed="false">Montage</button>
+            <button type="button" class="plant-tab" data-zone="gebaeude" aria-pressed="false">Gebäude</button>
+          </div>
+
+          <div class="plant-readout">
+            <p id="plantReadoutText">
+              Schaltschrank-Prüfung, Elektromontage, Antriebstechnik und Störungsbehebung im laufenden Betrieb.
+            </p>
+            <a href="#facilityPeak" class="mono">Details &darr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gestochen scharfes Syne-700-Laufband (0 Lücke bis 4K, 2D translateX ohne GPU-Blur) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Industriemontage</span><span>&bull;</span>
+        <span>Wartung &amp; Instandhaltung</span><span>&bull;</span>
+        <span>Logistik- &amp; Fördertechnik</span><span>&bull;</span>
+        <span>Elektromaschinenbau</span><span>&bull;</span>
+        <span>Gebäudemanagement</span><span>&bull;</span>
+        <span>Bundesweit im Einsatz</span><span>&bull;</span>
+        <span>Industriemontage</span><span>&bull;</span>
+        <span>Wartung &amp; Instandhaltung</span><span>&bull;</span>
+        <span>Logistik- &amp; Fördertechnik</span><span>&bull;</span>
+        <span>Elektromaschinenbau</span><span>&bull;</span>
+        <span>Gebäudemanagement</span><span>&bull;</span>
+        <span>Bundesweit im Einsatz</span><span>&bull;</span>
+      </div>
+      <div class="marquee__track">
+        <span>Industriemontage</span><span>&bull;</span>
+        <span>Wartung &amp; Instandhaltung</span><span>&bull;</span>
+        <span>Logistik- &amp; Fördertechnik</span><span>&bull;</span>
+        <span>Elektromaschinenbau</span><span>&bull;</span>
+        <span>Gebäudemanagement</span><span>&bull;</span>
+        <span>Bundesweit im Einsatz</span><span>&bull;</span>
+        <span>Industriemontage</span><span>&bull;</span>
+        <span>Wartung &amp; Instandhaltung</span><span>&bull;</span>
+        <span>Logistik- &amp; Fördertechnik</span><span>&bull;</span>
+        <span>Elektromaschinenbau</span><span>&bull;</span>
+        <span>Gebäudemanagement</span><span>&bull;</span>
+        <span>Bundesweit im Einsatz</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BEAT 2: THE ENGINEERED PEAK — 4-DOMAIN CLIP-PATH DOCUMENTARY STAGE
+         ===================================================================== -->
+    <section class="facility-peak" id="facilityPeak" aria-label="Vier industrielle Aufgabenfelder im Überblick">
+      <div class="facility-peak__sticky">
+        <div class="grain-layer" aria-hidden="true"></div>
+        <div class="wrap facility-grid">
+          <div class="facility-copy">
+            <div class="facility-steps" role="group" aria-label="Aufgabenfeld direkt wählen">
+              <button type="button" class="facility-step-btn is-active" data-stage="0">Elektrotechnik</button>
+              <button type="button" class="facility-step-btn" data-stage="1">Maschinenmontage</button>
+              <button type="button" class="facility-step-btn" data-stage="2">Logistikanlagen</button>
+              <button type="button" class="facility-step-btn" data-stage="3">Gebäudetechnik</button>
+            </div>
+
+            <div class="facility-panels">
+              <article class="facility-panel is-active" data-stage="0">
+                <h2>Industrie-Elektrik und Schaltschrank-Service.</h2>
+                <p>
+                  Geprüfte Elektrofachkräfte sichern Schaltanlagen, Antriebe und Steuerungen nach geltenden Vorschriften ab. Schnell bei Störungen, strukturiert bei planmäßigen Prüfungen.
+                </p>
+                <div class="facility-panel__specs mono">
+                  <span>Schaltanlagen</span>
+                  <span>Antriebstechnik</span>
+                  <span>Störungsdienst</span>
+                </div>
+              </article>
+
+              <article class="facility-panel" data-stage="1">
+                <h2>De- und Remontage von Produktionsanlagen.</h2>
+                <p>
+                  Präziser Rückbau, Verlagerung, mechanische Ausrichtung und Wiederinbetriebnahme kompletter Fertigungslinien mit eigenen Schlossern und Industriemonteuren.
+                </p>
+                <div class="facility-panel__specs mono">
+                  <span>Maschinenumzug</span>
+                  <span>Mechanik &amp; Stahlbau</span>
+                  <span>Inbetriebnahme</span>
+                </div>
+              </article>
+
+              <article class="facility-panel" data-stage="2">
+                <h2>Wartung für Logistik- und Fördertechnik.</h2>
+                <p>
+                  Vorbeugende Instandhaltung an Rollenbahnen, Sortierern und Lagertechnik minimiert ungeplante Stillstände und hält den Warendurchsatz zuverlässig auf Takt.
+                </p>
+                <div class="facility-panel__specs mono">
+                  <span>Förderbänder</span>
+                  <span>Wartungsverträge</span>
+                  <span>Ersatzteil-Check</span>
+                </div>
+              </article>
+
+              <article class="facility-panel" data-stage="3">
+                <h2>Technisches Gebäudemanagement aus einer Hand.</h2>
+                <p>
+                  Vom Rohrleitungs- und Medienservice über Hallenbeleuchtung bis zum Einsatz umweltverträglicher Betriebsstoffe betreuen wir Gewerbe- und Industriestandorte ganzheitlich.
+                </p>
+                <div class="facility-panel__specs mono">
+                  <span>Medientechnik</span>
+                  <span>Umweltstandards</span>
+                  <span>Komplettpakete</span>
+                </div>
+              </article>
+            </div>
+
+            <div style="margin-top:1.4rem;">
+              <a href="./leistungen.html" class="btn-ghost btn-ghost--light">
+                Alle Leistungen im Detail
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="facility-stage">
+            <div class="facility-slide is-revealed" data-stage="0">
+              <img src="./assets/industrial-electric.jpg" alt="Symbolbild Prüfung eines Industrie-Schaltschranks" width="1344" height="756">
+              <span class="facility-slide__tag mono">Elektrotechnik &middot; Symbolbild</span>
+            </div>
+            <div class="facility-slide" data-stage="1">
+              <img src="./assets/machine-assembly.jpg" alt="Symbolbild moderne Produktionshalle und Maschinenmontage" width="1344" height="756">
+              <span class="facility-slide__tag mono">Maschinenmontage &middot; Symbolbild</span>
+            </div>
+            <div class="facility-slide" data-stage="2">
+              <img src="./assets/logistics-conveyor.jpg" alt="Symbolbild automatisierte Logistik-Fördertechnik" width="1344" height="756">
+              <span class="facility-slide__tag mono">Logistikanlagen &middot; Symbolbild</span>
+            </div>
+            <div class="facility-slide" data-stage="3">
+              <img src="./assets/building-tech.jpg" alt="Symbolbild industrielle Gebäudetechnik und Leitungsbau" width="1344" height="756">
+              <span class="facility-slide__tag mono">Gebäudetechnik &middot; Symbolbild</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 3: DIRECT 60-SECOND SKILLED-TRADES RECRUITING BAND (OHNE LEBENSLAUF)
+         ===================================================================== -->
+    <section class="band band--steel" id="recruitingBand" aria-label="Karriere für Fachkräfte im Industrieservice">
+      <div class="wrap recruit-grid">
+        <div>
+          <h2 class="display-md">Fachkräfte gesucht. Unbefristet und direkt.</h2>
+          <p class="recruit-lead">
+            Wir stellen ausschließlich direkt und unbefristet in Vollzeit ein, ohne Zeitarbeit und mit flachen Hierarchien. Abwechslungsreiche Projekte, bezahlte Fortbildungen und kurzfristige Urlaubsabsprachen gehören bei uns zum Alltag.
+          </p>
+
+          <div class="recruit-roles">
+            <div class="recruit-role">
+              <strong>Elektriker / Elektromonteur (m/w/d)</strong>
+              <span class="mono">Vollzeit &middot; Unbefristet</span>
+            </div>
+            <div class="recruit-role">
+              <strong>Elektromaschinenbauer (m/w/d)</strong>
+              <span class="mono">Vollzeit &middot; Unbefristet</span>
+            </div>
+            <div class="recruit-role">
+              <strong>Industrieschlosser / Mechaniker (m/w/d)</strong>
+              <span class="mono">Vollzeit &middot; Unbefristet</span>
+            </div>
+            <div class="recruit-role">
+              <strong>Servicetechniker Industriemontage (m/w/d)</strong>
+              <span class="mono">Regional &amp; Projekte</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="quick-apply" id="quickApplyForm" novalidate>
+          <input type="hidden" id="qaRole" value="Elektriker / Elektromonteur">
+          <h3>60-Sekunden-Kurzbewerbung</h3>
+          <p class="quick-apply__sub">Kein Anschreiben, kein PDF-Lebenslauf nötig. Bereich wählen und kurzen Rückruf vereinbaren.</p>
+
+          <div class="role-pills" role="group" aria-label="Gewünschter Beruf">
+            <button type="button" class="role-pill is-selected">Elektriker / Elektromonteur</button>
+            <button type="button" class="role-pill">Elektromaschinenbauer</button>
+            <button type="button" class="role-pill">Schlosser / Mechaniker</button>
+            <button type="button" class="role-pill">Industriemontage</button>
+          </div>
+
+          <div class="field-stack">
+            <div class="field">
+              <label class="mono" for="qaName">Vor- und Nachname</label>
+              <input id="qaName" type="text" placeholder="Max Mustermann">
+            </div>
+            <div class="field">
+              <label class="mono" for="qaPhone">Telefon für Rückruf</label>
+              <input id="qaPhone" type="text" placeholder="0170 0000000">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-emerald" style="width:100%;">
+            Kurzbewerbung im Demo-Modus testen
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+          </button>
+
+          <div class="inline-confirm" id="qaConfirm" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 4: ARCHITECTURAL LIGHT-PAPER FRAMED CLOSE (DISTINCT FROM ALL PRIORS)
+         ===================================================================== -->
+    <section class="paper-close" id="paperClose" aria-label="Einsatz oder Wartungspaket anfragen">
+      <div class="wrap">
+        <div class="paper-close__frame">
+          <div>
+            <h2 class="paper-close__title">Stillstand vermeiden oder Wartungspaket planen?</h2>
+            <p class="paper-close__sub">
+              Schildern Sie uns Anlage, Standort und gewünschtes Zeitfenster in drei klaren Schritten. Ihr technischer Ansprechpartner meldet sich zeitnah mit einem konkreten Ablauf.
+            </p>
+          </div>
+
+          <div class="paper-close__actions">
+            <a href="./kontakt.html" class="btn-emerald">
+              Einsatz anfragen
+              <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+            </a>
+            <span class="paper-close__meta mono">Einzeleinsatz oder Servicevertrag &middot; Direkter Fachbetrieb</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <strong>[IHR INDUSTRIESERVICE]</strong>
+          <span class="mono">UNVERBINDLICHER DESIGN-ENTWURF &middot; NOINDEX &middot; 0 COOKIES &middot; 100% LOKAL</span>
+        </div>
+        <nav class="footer__nav mono" aria-label="Footer-Navigation">
+          <a href="./index.html">Start</a>
+          <a href="./leistungen.html">Leistungen</a>
+          <a href="./referenzen.html">Referenzen</a>
+          <a href="./ueber-uns.html">Über uns</a>
+          <a href="./karriere.html">Karriere</a>
+          <a href="./kontakt.html">Kontakt</a>
+        </nav>
+      </div>
+      <div class="footer__bottom mono">
+        <span>ENTWURF: ERIK SCHNEIDER &middot; SYNE &amp; IBM PLEX (LOKAL)</span>
+        <button type="button" class="footer-info-btn mono" id="footerInfoBtn">Hinweise zum Entwurf</button>
+      </div>
+      <div class="footer__disclosure" id="footerDisclosure" hidden>
+        <p>Dies ist eine unverbindliche, nicht öffentlich indexierte (<code>noindex</code>) Beispiel-Website von Erik Schneider. Sämtliche Texte, Kennzahlen und Fotos sind neutrale Platzhalter bzw. Symbolbilder ohne Übernahme geschützter Originalinhalte oder Fremdsiegel.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Schnellaktionen">
+    <a href="./kontakt.html" class="mobile-bar__primary">Einsatz anfragen</a>
+    <a href="./karriere.html" class="mobile-bar__secondary">Karriere</a>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
