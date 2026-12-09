@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="description" content="Mehrmarken-Autohaus, Kfz-Meisterwerkstatt und Klassiker-Kompetenz: Neu- und Gebrauchtwagen, Wartung, HU/AU und persönliche Beratung.">
+  <title>[IHR AUTOHAUS] | Meisterwerkstatt, Fahrzeughandel &amp; Klassiker</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+  <!-- Transparenz-Streifen -->
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Hinweis zum Entwurf">
+    <div class="wrap demo-strip__inner">
+      <p class="mono">
+        <span class="cobalt-dot" aria-hidden="true"></span>
+        ENTWURF // UNVERBINDLICHE VORSCHAU &middot; BEISPIELTEXTE &amp; SYMBOLBILDER &middot; ERIK SCHNEIDER
+      </p>
+      <button type="button" class="demo-strip__close mono" id="closeDemoStrip">Schließen</button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="masthead" id="masthead">
+    <div class="wrap masthead__inner">
+      <a href="./index.html" class="brand-plate" aria-label="Startseite">
+        <span class="brand-plate__badge" aria-hidden="true">KFZ</span>
+        <span class="brand-plate__text">
+          <span class="brand-plate__name">[IHR AUTOHAUS]</span>
+          <span class="brand-plate__meta mono">Meisterbetrieb &middot; Region</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Hauptnavigation">
+        <a href="./index.html" class="is-current">Start</a>
+        <a href="./fahrzeuge.html">Fahrzeuge</a>
+        <a href="./klassiker.html">Klassiker</a>
+        <a href="./werkstatt.html">Werkstatt</a>
+        <a href="./ueber-uns.html">Über uns</a>
+        <a href="./termin.html" class="btn-cobalt">
+          Termin anfragen
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+        </a>
+      </nav>
+
+      <button type="button" class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menü</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="wrap mobile-menu__inner">
+        <a href="./index.html"><span>Startseite</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./fahrzeuge.html"><span>Neu- &amp; Gebrauchtwagen</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./klassiker.html"><span>Klassiker &amp; H-Kennzeichen</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./werkstatt.html"><span>Meisterwerkstatt &amp; Service</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./ueber-uns.html"><span>Über uns &amp; Anfahrt</span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg></a>
+        <a href="./termin.html" class="btn-cobalt">Termin anfragen</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         BEAT 1: ARCHITECTURAL SHOWROOM OPEN (ZERO PRELOADER, 5-SECOND FILTER)
+         ===================================================================== -->
+    <section class="showroom-hero" id="showroomHero" aria-label="Mehrmarken-Autohaus und Meisterwerkstatt">
+      <div class="wrap showroom-hero__grid">
+        <div>
+          <h1 class="showroom-hero__h1">
+            Meisterwerkstatt<br>
+            &amp; <span>Fahrzeughandel.</span>
+          </h1>
+          <p class="showroom-hero__sub">
+            Mehrmarken-Autohaus mit eigener Kfz- und Karosseriewerkstatt: geprüfte Neu- und Gebrauchtwagen, markenoffener Service nach Herstellervorgabe sowie sorgfältige Pflege für Klassiker.
+          </p>
+          <div class="showroom-hero__actions">
+            <a href="./termin.html" class="btn-cobalt">
+              Termin anfragen
+              <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+            </a>
+            <a href="./fahrzeuge.html" class="btn-outline">
+              Fahrzeugbestand ansehen
+              <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+            </a>
+          </div>
+
+          <div class="showroom-hero__facts">
+            <div class="showroom-hero__fact">
+              <strong>Alle Marken</strong>
+              <span class="mono">Werkstatt &amp; Diagnose</span>
+            </div>
+            <div class="showroom-hero__fact">
+              <strong>Geprüft</strong>
+              <span class="mono">Gebrauchtwagen mit Gutachten</span>
+            </div>
+            <div class="showroom-hero__fact">
+              <strong>Klassiker</strong>
+              <span class="mono">H-Kennzeichen &amp; Erhalt</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showroom-plate" id="showroomPlate">
+          <div class="showroom-plate__frame">
+            <img src="./assets/showroom-suv.jpg" alt="Symbolbild moderner Crossover im hellen Autohaus-Showroom" width="1344" height="756" fetchpriority="high">
+          </div>
+          <div class="showroom-plate__bar mono">
+            <span>Fahrzeughandel &middot; Probefahrt nach Absprache</span>
+            <span>Symbolbild</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nahtloses 2-Spur-Kobalt-Laufband (0 Lücke bis 4K, läuft auch bei Reduced Motion) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Mehrmarken-Autohaus</span><span>&bull;</span>
+        <span>Kfz-Meisterwerkstatt</span><span>&bull;</span>
+        <span>Geprüfte Gebrauchtwagen</span><span>&bull;</span>
+        <span>HU / AU &amp; Inspektion</span><span>&bull;</span>
+        <span>Karosserie &amp; Lack</span><span>&bull;</span>
+        <span>Klassiker &amp; Oldtimer</span><span>&bull;</span>
+        <span>Mehrmarken-Autohaus</span><span>&bull;</span>
+        <span>Kfz-Meisterwerkstatt</span><span>&bull;</span>
+        <span>Geprüfte Gebrauchtwagen</span><span>&bull;</span>
+        <span>HU / AU &amp; Inspektion</span><span>&bull;</span>
+        <span>Karosserie &amp; Lack</span><span>&bull;</span>
+        <span>Klassiker &amp; Oldtimer</span><span>&bull;</span>
+      </div>
+      <div class="marquee__track">
+        <span>Mehrmarken-Autohaus</span><span>&bull;</span>
+        <span>Kfz-Meisterwerkstatt</span><span>&bull;</span>
+        <span>Geprüfte Gebrauchtwagen</span><span>&bull;</span>
+        <span>HU / AU &amp; Inspektion</span><span>&bull;</span>
+        <span>Karosserie &amp; Lack</span><span>&bull;</span>
+        <span>Klassiker &amp; Oldtimer</span><span>&bull;</span>
+        <span>Mehrmarken-Autohaus</span><span>&bull;</span>
+        <span>Kfz-Meisterwerkstatt</span><span>&bull;</span>
+        <span>Geprüfte Gebrauchtwagen</span><span>&bull;</span>
+        <span>HU / AU &amp; Inspektion</span><span>&bull;</span>
+        <span>Karosserie &amp; Lack</span><span>&bull;</span>
+        <span>Klassiker &amp; Oldtimer</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BEAT 2: FILTERABLE VEHICLE & CLASSIC-CAR SPEC CATALOG
+         ===================================================================== -->
+    <section class="band" id="catalogBeat" aria-label="Fahrzeugauswahl und Klassiker">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="display-lg">Fahrzeuge im Überblick.</h2>
+            <p>
+              Statt unübersichtlicher Listen mit manuellen Nummern: direkte Filterung nach Kategorie, transparente Eckdaten und Ein-Klick-Anfrage für Probefahrt oder Beratung.
+            </p>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Fahrzeugkategorie filtern">
+            <button type="button" class="filter-tab is-active" data-filter="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="filter-tab" data-filter="neuwagen" aria-pressed="false">Neuwagen</button>
+            <button type="button" class="filter-tab" data-filter="gebraucht" aria-pressed="false">Gebrauchtwagen</button>
+            <button type="button" class="filter-tab" data-filter="klassiker" aria-pressed="false">Klassiker</button>
+          </div>
+        </div>
+
+        <div class="catalog-list">
+          <article class="catalog-row" data-category="neuwagen">
+            <div class="catalog-row__media">
+              <img src="./assets/showroom-suv.jpg" alt="Symbolbild Familien-SUV Neuwagen" width="1344" height="756" loading="lazy">
+              <span class="catalog-row__badge mono">Symbolbild</span>
+            </div>
+            <div class="catalog-row__info">
+              <h3>Kompakt- &amp; Familien-SUV</h3>
+              <p class="catalog-row__desc">
+                Sofort verfügbare Bestandsfahrzeuge sowie kurzfristiger Zugriff auf überregionale Zentrallager. Individuelle Finanzierung und Inzahlungnahme direkt vor Ort.
+              </p>
+              <div class="catalog-specs mono">
+                <span><i></i>Benzin, Hybrid &amp; Elektro</span>
+                <span><i></i>Herstellergarantie</span>
+                <span><i></i>Zulassungsservice</span>
+              </div>
+            </div>
+            <div class="catalog-row__cta">
+              <span class="catalog-row__cat mono">Neuwagen &amp; Lager</span>
+              <a href="./termin.html?thema=Fahrzeugkauf&umfang=Neuwagen-Beratung%20oder%20Probefahrt" class="btn-outline">
+                Probefahrt anfragen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-category="gebraucht">
+            <div class="catalog-row__media">
+              <img src="./assets/workshop-bay.jpg" alt="Symbolbild geprüfter Kombi auf Werkstattbühne" width="1344" height="756" loading="lazy">
+              <span class="catalog-row__badge mono">Symbolbild</span>
+            </div>
+            <div class="catalog-row__info">
+              <h3>Geprüfte Gebrauchtwagen</h3>
+              <p class="catalog-row__desc">
+                Jedes Fahrzeug durchläuft vor Übergabe unsere eigene Meisterwerkstatt und erhält einen unabhängigen Prüfbericht sowie frische Hauptuntersuchung.
+              </p>
+              <div class="catalog-specs mono">
+                <span><i></i>Werkstatt-Check</span>
+                <span><i></i>Unabhängiges Gutachten</span>
+                <span><i></i>Gebrauchtwagengarantie</span>
+              </div>
+            </div>
+            <div class="catalog-row__cta">
+              <span class="catalog-row__cat mono">Geprüfter Bestand</span>
+              <a href="./fahrzeuge.html" class="btn-outline">
+                Alle Fahrzeuge öffnen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="catalog-row" data-category="klassiker">
+            <div class="catalog-row__media">
+              <img src="./assets/classic-heritage.jpg" alt="Symbolbild gepflegter Geländewagen-Klassiker" width="1344" height="756" loading="lazy">
+              <span class="catalog-row__badge mono">Symbolbild</span>
+            </div>
+            <div class="catalog-row__info">
+              <h3>Klassiker &amp; Geländewagen mit H-Kennzeichen</h3>
+              <p class="catalog-row__desc">
+                Handverlesene Liebhaberfahrzeuge mit dokumentierter Historie, sorgfältiger technischer Durchsicht und Substanz für Sammler und Fahrer.
+              </p>
+              <div class="catalog-specs mono">
+                <span><i></i>H-Gutachten</span>
+                <span><i></i>Karosserie-Kompetenz</span>
+                <span><i></i>Besichtigung nach Termin</span>
+              </div>
+            </div>
+            <div class="catalog-row__cta">
+              <span class="catalog-row__cat mono">Unsere Klassiker</span>
+              <a href="./klassiker.html" class="btn-outline">
+                Klassiker ansehen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 3: THE ENGINEERED PEAK — 1080p SCROLL-SCRUBBED MASTER WORKSHOP BAY
+         (1x sparsamer fal.ai-Clip, natives 1080p ohne KI-2K-Glättung!)
+         ===================================================================== -->
+    <section class="workshop-peak" id="workshopPeak" data-frame-count="73" data-frames-base="./assets/frames/frame_" aria-label="Blick durch unsere Kfz-Meisterwerkstatt">
+      <div class="workshop-peak__sticky">
+        <img src="./assets/workshop-bay.jpg" alt="" class="workshop-peak__poster" width="1920" height="1080" aria-hidden="true">
+        <canvas id="workshopCanvas" class="workshop-peak__canvas" aria-label="Scroll-gesteuerte 1080p-Fahrt durch eine moderne Kfz-Meisterwerkstatt"></canvas>
+        <div class="workshop-peak__scrim" aria-hidden="true"></div>
+
+        <div class="wrap workshop-peak__overlay">
+          <span class="peak-symbol mono">Symbolmaterial &middot; 1080p Scroll-Sequenz</span>
+
+          <div class="peak-beats">
+            <article class="peak-beat is-active">
+              <h2>Inspektion und Diagnose für alle Marken.</h2>
+              <p>
+                Wartung exakt nach Herstellervorgabe mit modernster Diagnosetechnik. Transparente Rücksprache vor jeder Zusatzarbeit, damit es bei der Abholung keine Überraschungen gibt.
+              </p>
+              <a href="./werkstatt.html" class="peak-beat__link mono">
+                Werkstattleistungen ansehen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </article>
+
+            <article class="peak-beat">
+              <h2>Bremsen, Fahrwerk und Karosserie unter einem Dach.</h2>
+              <p>
+                Von der präzisen Achsvermessung über Bremsen- und Kupplungsservice bis zur fachgerechten Unfall- und Karosserieinstandsetzung direkt auf unseren eigenen Bühnen.
+              </p>
+              <a href="./werkstatt.html" class="peak-beat__link mono">
+                Zur Meisterwerkstatt
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </article>
+
+            <article class="peak-beat">
+              <h2>Hauptuntersuchung direkt im Haus.</h2>
+              <p>
+                Vorab-Durchsicht durch den Kfz-Meister und direkte Abnahme im Haus sparen Zeit und Zweitvorführungen. Ersatzmobilität auf Wunsch direkt mitbuchen.
+              </p>
+              <a href="./termin.html?thema=Werkstatttermin&umfang=HU%20%2F%20AU-Vorbereitung" class="peak-beat__link mono">
+                Termin anfragen
+                <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="bay-rail">
+            <div>
+              <div class="bay-rail__stations" role="group" aria-label="Werkstattbereiche direkt anspringen">
+                <button type="button" class="bay-station mono is-active is-current-mobile">
+                  <span class="bay-station__dot" aria-hidden="true"></span>
+                  Tor 01 &middot; Diagnose
+                </button>
+                <button type="button" class="bay-station mono">
+                  <span class="bay-station__dot" aria-hidden="true"></span>
+                  Bühne 02 &middot; Mechanik
+                </button>
+                <button type="button" class="bay-station mono">
+                  <span class="bay-station__dot" aria-hidden="true"></span>
+                  Prüfstand 03 &middot; HU / AU
+                </button>
+              </div>
+              <div class="bay-rail__track" aria-hidden="true">
+                <div class="bay-rail__fill"></div>
+              </div>
+            </div>
+
+            <div class="bay-rail__readout mono">
+              <strong id="bayFrameOut">01 / 73</strong>
+              <span>Werkstattgang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 4: SIGNATURE MOVE — INTERAKTIVER WERKSTATT-TAKT-KONFIGURATOR
+         ===================================================================== -->
+    <section class="band band--concrete" id="serviceBuilder" aria-label="Interaktiver Werkstatt-Service-Konfigurator">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="display-lg">Werkstatt-Takt zusammenstellen.</h2>
+            <p>
+              Wählen Sie die gewünschten Arbeiten direkt aus. Sie sehen sofort den ungefähren Zeitbedarf in der Werkstatt und übernehmen Ihre Auswahl mit einem Klick in die Terminanfrage.
+            </p>
+          </div>
+        </div>
+
+        <div class="takt-grid">
+          <div class="takt-items">
+            <button type="button" class="takt-item" data-service="Inspektion nach Herstellervorgabe" data-mins="120" aria-pressed="true">
+              <span class="takt-item__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+              </span>
+              <span>
+                <span class="takt-item__name">Inspektion nach Herstellervorgabe</span>
+                <span class="takt-item__sub">Öl- und Filterwechsel, Flüssigkeiten, Sichtprüfung und Service-Eintrag</span>
+              </span>
+              <span class="takt-item__dur mono">ca. 2,0 Std.</span>
+            </button>
+
+            <button type="button" class="takt-item" data-service="HU / AU-Vorbereitung & Abnahme" data-mins="60" aria-pressed="false">
+              <span class="takt-item__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+              </span>
+              <span>
+                <span class="takt-item__name">HU / AU-Vorbereitung &amp; Abnahme im Haus</span>
+                <span class="takt-item__sub">Licht-, Bremsen- und Abgascheck vor dem Prüftermin</span>
+              </span>
+              <span class="takt-item__dur mono">ca. 60 Min.</span>
+            </button>
+
+            <button type="button" class="takt-item" data-service="Räderwechsel & Einlagerung" data-mins="45" aria-pressed="false">
+              <span class="takt-item__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+              </span>
+              <span>
+                <span class="takt-item__name">Räderwechsel &amp; Einlagerung</span>
+                <span class="takt-item__sub">Profil- und Druckkontrolle, Wuchten auf Wunsch und saubere Lagerung</span>
+              </span>
+              <span class="takt-item__dur mono">ca. 45 Min.</span>
+            </button>
+
+            <button type="button" class="takt-item" data-service="Bremsen- & Fahrwerksprüfung" data-mins="90" aria-pressed="false">
+              <span class="takt-item__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+              </span>
+              <span>
+                <span class="takt-item__name">Bremsen- &amp; Fahrwerksservice</span>
+                <span class="takt-item__sub">Scheiben, Beläge, Stoßdämpfer und Radlager geprüft mit Drehmomentprotokoll</span>
+              </span>
+              <span class="takt-item__dur mono">ca. 1,5 Std.</span>
+            </button>
+
+            <button type="button" class="takt-item" data-service="Klimaanlagen-Wartung" data-mins="60" aria-pressed="false">
+              <span class="takt-item__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+              </span>
+              <span>
+                <span class="takt-item__name">Klimaservice &amp; Innenraumfilter</span>
+                <span class="takt-item__sub">Dichtheitsprüfung, Kältemittel-Abgleich und hygienische Reinigung</span>
+              </span>
+              <span class="takt-item__dur mono">ca. 60 Min.</span>
+            </button>
+
+            <button type="button" class="takt-item" data-service="Klassiker-Durchsicht & H-Check" data-mins="90" aria-pressed="false">
+              <span class="takt-item__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5L6.5 12L13 4.5"/></svg>
+              </span>
+              <span>
+                <span class="takt-item__name">Klassiker-Durchsicht &amp; Saisonstart</span>
+                <span class="takt-item__sub">Behutsame Wartung, Unterbodenkontrolle und Karosserieschutz für Oldtimer</span>
+              </span>
+              <span class="takt-item__dur mono">ca. 1,5 Std.</span>
+            </button>
+          </div>
+
+          <aside class="takt-summary" aria-live="polite">
+            <span class="takt-summary__label mono">Richtwert Werkstattzeit</span>
+            <p class="takt-summary__time" id="taktTimeOut">ca. 2,0 Std.</p>
+            <ul class="takt-summary__list" id="taktSelectedList">
+              <li>Inspektion nach Herstellervorgabe</li>
+            </ul>
+            <p class="takt-summary__hint">
+              Unverbindlicher Zeitrichtwert für die Terminplanung. Den genauen Ablauf stimmt unser Meister telefonisch mit Ihnen ab.
+            </p>
+            <a href="./termin.html?thema=Werkstatttermin&umfang=Inspektion%20nach%20Herstellervorgabe" class="btn-cobalt" id="taktHandoffLink">
+              Termin anfragen
+              <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BEAT 5: FULL-BLEED SIGNAL-COBALT SIGN-OFF
+         ===================================================================== -->
+    <section class="cobalt-close" id="cobaltClose" aria-label="Direkte Terminvereinbarung">
+      <div class="wrap cobalt-close__grid">
+        <div>
+          <h2 class="cobalt-close__title">Werkstatttermin oder Probefahrt direkt sichern.</h2>
+          <p class="cobalt-close__sub">
+            Kein langes Warten in der Warteschleife. Senden Sie uns Anliegen, Fahrzeugdaten und Wunschzeitraum in unter einer Minute.
+          </p>
+        </div>
+
+        <div class="cobalt-close__actions">
+          <a href="./termin.html" class="btn-asphalt">
+            Termin anfragen
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12"/></svg>
+          </a>
+          <a href="./ueber-uns.html" class="cobalt-close__link mono">Öffnungszeiten &amp; Anfahrt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <strong>[IHR AUTOHAUS]</strong>
+          <span class="mono">UNVERBINDLICHER DESIGN-ENTWURF &middot; NOINDEX &middot; 0 COOKIES &middot; 100% LOKAL</span>
+        </div>
+        <nav class="footer__nav mono" aria-label="Footer-Navigation">
+          <a href="./index.html">Start</a>
+          <a href="./fahrzeuge.html">Fahrzeuge</a>
+          <a href="./klassiker.html">Klassiker</a>
+          <a href="./werkstatt.html">Werkstatt</a>
+          <a href="./ueber-uns.html">Über uns</a>
+          <a href="./termin.html">Termin</a>
+        </nav>
+      </div>
+      <div class="footer__bottom mono">
+        <span>ENTWURF: ERIK SCHNEIDER &middot; BARLOW CONDENSED &amp; IBM PLEX (LOKAL)</span>
+        <button type="button" class="footer-info-btn mono" id="footerInfoBtn">Hinweise zum Entwurf</button>
+      </div>
+      <div class="footer__disclosure" id="footerDisclosure" hidden>
+        <p>Dies ist eine unverbindliche, nicht öffentlich indexierte (<code>noindex</code>) Beispiel-Website von Erik Schneider. Alle Texte, Leistungsbeispiele und Bilder sind neutrale Platzhalter bzw. Symbolbilder ohne Übernahme geschützter Marken oder Inhalte.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Schnellaktionen">
+    <a href="./termin.html" class="mobile-bar__primary">Termin anfragen</a>
+    <a href="./fahrzeuge.html" class="mobile-bar__secondary">Fahrzeuge</a>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
