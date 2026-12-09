@@ -1,0 +1,1383 @@
+/* ==========================================================================
+   HOMEPAGE — SCROLL-CRAFT + IMPECCABLE + MAKE-INTERFACES-FEEL-BETTER
+   Scoped to body.is-home so all 5 subpages remain 100% untouched.
+   100% local assets & fonts, zero external CDNs, zero transition: all.
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --sc-gutter: clamp(1.1rem, 3.2vw, 3.2rem);
+  --sc-section: clamp(4.2rem, 9vw, 8.5rem);
+  --ink-tinted-soft: #9da8b4;
+  --paper-tinted-soft: #4c535a;
+}
+
+/* Browser surfaces themed to the industrial palette (impeccable craft floor) */
+::selection {
+  background: var(--signal);
+  color: #ffffff;
+}
+
+body.is-home {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--signal);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body.is-home :focus-visible {
+  outline: 2px solid var(--signal-bright);
+  outline-offset: 3px;
+}
+
+body.is-home h1,
+body.is-home h2,
+body.is-home h3 {
+  text-wrap: balance;
+}
+
+body.is-home p {
+  text-wrap: pretty;
+}
+
+/* Inline SVG icon baseline (consistent 1.75px stroke weight, optical alignment) */
+.ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.12em;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  fill: none;
+  transition: transform 180ms var(--ease-out-expo);
+}
+
+/* Tactile button scale-on-press + explicit property transitions */
+body.is-home .btn-signal,
+body.is-home .btn-ghost,
+body.is-home .cta-rect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.85rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo),
+    transform 140ms var(--ease-out-expo),
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+body.is-home .btn-signal {
+  background: var(--signal);
+  color: #ffffff;
+  border: 1px solid var(--signal);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px rgba(13, 18, 23, 0.34);
+}
+
+body.is-home .btn-ghost {
+  background: rgba(13, 18, 23, 0.42);
+  color: var(--paper);
+  border: 1px solid rgba(242, 239, 233, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+body.is-home .btn-ghost--paper {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.is-home .btn-signal:hover {
+    background: var(--signal-bright);
+    border-color: var(--signal-bright);
+  }
+  body.is-home .btn-signal:hover .ic,
+  body.is-home .btn-ghost:hover .ic,
+  body.is-home .folio-link:hover .ic {
+    transform: translate3d(3px, -2px, 0);
+  }
+  body.is-home .btn-ghost:hover {
+    background: rgba(242, 239, 233, 0.12);
+    border-color: rgba(242, 239, 233, 0.65);
+  }
+  body.is-home .btn-ghost--paper:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+}
+
+body.is-home .btn-signal:active,
+body.is-home .btn-ghost:active,
+body.is-home .cta-rect:active {
+  transform: scale(0.96);
+}
+
+/* Crisp masthead blending over hero sky & switching seamlessly on paper sections */
+body.is-home .masthead {
+  color: var(--ink);
+  transition:
+    background-color 240ms var(--ease-out-expo),
+    border-color 240ms var(--ease-out-expo),
+    color 240ms var(--ease-out-expo);
+}
+
+body.is-home .masthead:not(.masthead--dark) {
+  background: rgba(242, 239, 233, 0.94);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+body.is-home .masthead:not(.masthead--dark) .wordmark__main,
+body.is-home .masthead:not(.masthead--dark) .nav-desktop a:not(.cta-rect),
+body.is-home .masthead:not(.masthead--dark) .menu-toggle {
+  color: var(--ink);
+}
+
+body.is-home .masthead--dark {
+  background: rgba(13, 18, 23, 0.58);
+  color: var(--paper);
+  border-bottom-color: rgba(242, 239, 233, 0.14);
+}
+
+/* Subtle film grain on dark industrial surfaces (prevents flat banding) */
+.grain-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(242, 239, 233, 0.55) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   BEAT 1: DIMENSIONAL MULTI-PLANE QUAYSIDE HERO
+   Plane 1: Baltic twilight sky plate (hero-sky-plate.webp)
+   Plane 2: Giant behind-crane typography (occluded by crane lattice!)
+   Plane 3: Genuine alpha ship + gantry crane + wet quay (hero-gantry-fg.webp)
+   Plane 4: Targeted bottom-left corner scrim + Five-Second Filter copy + CTA
+   ========================================================================== */
+.hero-depth {
+  position: relative;
+  height: 158vh;
+  background: #0d1217;
+  margin-top: -104px;
+}
+
+.hero-depth__sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-plane {
+  position: absolute;
+  inset: -4% -3%;
+  width: 106%;
+  height: 108%;
+  pointer-events: none;
+}
+
+.hero-plane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 48%;
+  max-width: none;
+}
+
+.hero-plane--sky {
+  z-index: 1;
+  transform: translate3d(
+    calc(var(--mx, 0) * -10px),
+    calc(var(--hero-p, 0) * -28px + var(--my, 0) * -8px),
+    0
+  ) scale(1.03);
+}
+
+/* Between-planes monumental typography physically occluded by the crane */
+.hero-depth__backdrop-type {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(5.8rem, 12.5vh, 8.8rem) var(--sc-gutter) 0;
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--mx, 0) * 14px),
+    calc(var(--hero-p, 0) * 108px + var(--my, 0) * 8px),
+    0
+  ) scale(calc(1 - var(--hero-p, 0) * 0.05));
+  opacity: calc(0.92 - var(--hero-p, 0) * 0.48);
+}
+
+.hero-depth__monolith {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.3rem, 9.8vw, 9.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.88);
+  text-shadow: 0 18px 42px rgba(13, 18, 23, 0.28);
+  max-width: 14ch;
+  user-select: none;
+}
+
+.hero-plane--fg {
+  z-index: 3;
+  transform-origin: 55% 78%;
+  transform: translate3d(
+    calc(var(--mx, 0) * 18px),
+    calc(var(--hero-p, 0) * -14px + var(--my, 0) * 10px),
+    0
+  ) scale(calc(1 + var(--hero-p, 0) * 0.055));
+}
+
+/* Soft bottom floor fade into next section + targeted bottom-left corner scrim only */
+.hero-scrim-lead {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 64% 60% at 14% 92%, rgba(13, 18, 23, 0.9) 0%, rgba(13, 18, 23, 0.62) 52%, rgba(13, 18, 23, 0) 84%),
+    linear-gradient(180deg, rgba(13, 18, 23, 0.34) 0%, rgba(13, 18, 23, 0) 20%, rgba(13, 18, 23, 0) 74%, rgba(13, 18, 23, 0.96) 100%);
+}
+
+.hero-depth__hud {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(3rem, 6vh, 4.4rem);
+}
+
+.hero-depth__content {
+  max-width: 40rem;
+  transform: translate3d(0, calc(var(--hero-p, 0) * -32px), 0);
+  opacity: calc(1 - max(0, (var(--hero-p, 0) - 0.55) * 2.2));
+}
+
+.hero-depth__h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.05rem, 3.6vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  color: #f6f3ee;
+}
+
+.hero-depth__sub {
+  margin: 0.95rem 0 0;
+  max-width: 52ch;
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  color: #d6dde4;
+}
+
+.hero-depth__actions {
+  margin-top: 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-depth__note {
+  position: absolute;
+  right: var(--sc-gutter);
+  bottom: clamp(2.2rem, 4.8vh, 3.6rem);
+  z-index: 5;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(242, 239, 233, 0.62);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SEAMLESS 2-TRACK INDUSTRIAL MARQUEE (never freezes under reduced-motion)
+   ========================================================================== */
+body.is-home .marquee {
+  position: relative;
+  z-index: 6;
+  background: var(--signal);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(13, 18, 23, 0.25);
+  overflow: hidden;
+  display: flex;
+  padding: 0.72rem 0;
+}
+
+body.is-home .marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: home-marquee 26s linear infinite;
+}
+
+@keyframes home-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-home .marquee__track {
+    animation-duration: 54s;
+  }
+}
+
+/* ==========================================================================
+   BEAT 2: SPLIT STAGE — SEA-FREIGHT RISK VS. ENGINEERED COUNTERMEASURE
+   Divider travels live across viewport driven by --split-p (0 -> 1)
+   ========================================================================== */
+.split-stage {
+  position: relative;
+  height: 230vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.split-stage__sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.split-half {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(4.5rem, 8vh, 6.5rem) var(--sc-gutter) clamp(2.5rem, 5vh, 4rem);
+}
+
+.split-half--solution {
+  background: var(--paper);
+  color: var(--ink);
+  z-index: 1;
+}
+
+/* Risk layer clipped live by --split-x (starts at 50%, collapses cleanly to 0% as you scroll) */
+.split-half--risk {
+  background: #10161d;
+  color: var(--paper);
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--split-x, 50%)) 0 0);
+}
+
+.split-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split-x, 50%);
+  width: 2px;
+  background: var(--signal);
+  z-index: 4;
+  pointer-events: none;
+  opacity: var(--split-div-op, 1);
+}
+
+.split-divider__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  background: var(--signal);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px rgba(13, 18, 23, 0.35);
+}
+
+.split-grid {
+  width: min(100%, var(--wrap));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+.split-col {
+  max-width: 34rem;
+}
+
+.split-col--right {
+  grid-column: 2;
+}
+
+.split-col__state {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+  margin-bottom: 1.15rem;
+}
+
+.split-half--risk .split-col__state {
+  background: rgba(242, 239, 233, 0.08);
+  color: var(--ink-tinted-soft);
+  border: 1px solid rgba(242, 239, 233, 0.14);
+}
+
+.split-half--solution .split-col__state {
+  background: rgba(217, 67, 24, 0.1);
+  color: var(--signal);
+  border: 1px solid rgba(217, 67, 24, 0.28);
+}
+
+.split-col h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.2vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.split-list {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border-top: 1px solid currentColor;
+  border-top-color: var(--line);
+}
+
+.split-half--risk .split-list {
+  border-top-color: rgba(242, 239, 233, 0.16);
+}
+
+.split-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.split-half--risk .split-list li {
+  border-bottom-color: rgba(242, 239, 233, 0.12);
+}
+
+.split-list__tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+  min-width: 5.5rem;
+}
+
+.split-half--risk .split-list__tag {
+  color: #f07b55;
+}
+
+.split-list p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.54;
+}
+
+.split-half--risk .split-list p {
+  color: #ced6df;
+}
+
+.split-half--solution .split-list p {
+  color: var(--paper-tinted-soft);
+}
+
+.split-col__resolve {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  opacity: clamp(0, (var(--split-p, 0) - 0.55) * 3, 1);
+  transform: translate3d(0, calc((1 - clamp(0, (var(--split-p, 0) - 0.55) * 3, 1)) * 12px), 0);
+}
+
+.split-resolve-lead {
+  position: absolute;
+  left: var(--sc-gutter);
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  width: min(44vw, 33rem);
+  opacity: clamp(0, (var(--split-p, 0) - 0.6) * 2.8, 1);
+  pointer-events: none;
+}
+
+.split-resolve-lead__img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 24px 56px rgba(13, 18, 23, 0.14);
+}
+
+.split-resolve-lead__img img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.split-resolve-lead__cap {
+  margin-top: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-tinted-soft);
+}
+
+/* ==========================================================================
+   BEAT 3: AUTHORED SILENCE BEFORE THE PEAK
+   Sparse architectural breathing beat on deep off-black ink
+   ========================================================================== */
+.beat-pause {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(6rem, 16vh, 11rem) 0 clamp(5.5rem, 14vh, 9.5rem);
+  overflow: hidden;
+}
+
+.beat-pause__inner {
+  max-width: 56rem;
+}
+
+.beat-pause__statement {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.15rem, 5.2vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+  color: #f4f1eb;
+}
+
+.beat-pause__rule {
+  margin: clamp(1.8rem, 4vh, 2.8rem) 0 1.4rem;
+  height: 1px;
+  width: 100%;
+  background: rgba(242, 239, 233, 0.18);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.beat-pause.is-visible .beat-pause__rule {
+  transform: scaleX(1);
+}
+
+.beat-pause__note {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: var(--ink-tinted-soft);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 640ms var(--ease-out-expo) 140ms, transform 640ms var(--ease-out-expo) 140ms;
+}
+
+.beat-pause.is-visible .beat-pause__note {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   BEAT 4: THE ENGINEERED PEAK — 2K SCRUB FLYTHROUGH + SELF-DRAWING BLUEPRINT
+   Largest scroll span (380vh), continuous visible-life frame scrub, dwell,
+   targeted corner scrims, bespoke SVG crate/lashing blueprint + quay trace.
+   ========================================================================== */
+.harbor-peak {
+  position: relative;
+  height: 380vh;
+  background: #0a0f14;
+}
+
+.harbor-peak__sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.harbor-peak__poster,
+.harbor-peak__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.harbor-peak__poster {
+  z-index: 1;
+}
+
+.harbor-peak__canvas {
+  z-index: 2;
+}
+
+/* Targeted corner & bottom-edge scrim only — leaves 2K terminal footage crisp */
+.harbor-peak__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 52% at 14% 66%, rgba(10, 15, 20, 0.84) 0%, rgba(10, 15, 20, 0.42) 56%, rgba(10, 15, 20, 0) 85%),
+    linear-gradient(180deg, rgba(10, 15, 20, 0.25) 0%, rgba(10, 15, 20, 0) 18%, rgba(10, 15, 20, 0) 68%, rgba(10, 15, 20, 0.92) 100%);
+}
+
+.harbor-peak__overlay {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(4.8rem, 8.5vh, 6rem) 0 1.4rem;
+}
+
+.peak-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.peak-symbol {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.72);
+  padding: 0.3rem 0.6rem;
+  background: rgba(13, 18, 23, 0.56);
+  border: 1px solid rgba(242, 239, 233, 0.14);
+  border-radius: 2px;
+}
+
+.peak-beats {
+  position: relative;
+  min-height: 13.5rem;
+  max-width: 34rem;
+  margin-top: auto;
+  margin-bottom: clamp(1.2rem, 3vh, 2.2rem);
+}
+
+.peak-beat {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-out-expo), transform 480ms var(--ease-out-expo);
+}
+
+.peak-beat.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.peak-beat h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #f6f3ee;
+}
+
+.peak-beat p {
+  margin: 0.75rem 0 0;
+  max-width: 48ch;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  color: #d6dde4;
+}
+
+.peak-beat__meta {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-tinted-soft);
+}
+
+.peak-beat__meta a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--signal-bright);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* BESPOKE SIGNATURE MOVE: Live Self-Drawing Cargo-Lashing Blueprint + Quay Meter Trace */
+.quay-trace {
+  border-top: 1px solid rgba(242, 239, 233, 0.2);
+  padding-top: 0.9rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+  align-items: center;
+}
+
+.quay-trace__blueprint {
+  width: clamp(150px, 19vw, 230px);
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.quay-trace__blueprint svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bp-line {
+  fill: none;
+  stroke: rgba(242, 239, 233, 0.85);
+  stroke-width: 1.4;
+  stroke-linecap: square;
+}
+
+.bp-line--accent {
+  stroke: var(--signal-bright);
+  stroke-width: 1.8;
+}
+
+.bp-line--dim {
+  stroke: rgba(242, 239, 233, 0.28);
+  stroke-width: 1;
+}
+
+.quay-trace__rail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quay-trace__stations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.quay-station {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.35rem 0;
+  min-height: 36px;
+  text-align: left;
+  cursor: pointer;
+  color: rgba(242, 239, 233, 0.54);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 180ms var(--ease-out-expo);
+}
+
+.quay-station__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo);
+}
+
+.quay-station.is-stamped {
+  color: #f6f3ee;
+}
+
+.quay-station.is-stamped .quay-station__dot {
+  background: var(--signal-bright);
+  border-color: var(--signal-bright);
+}
+
+.quay-trace__bar {
+  position: relative;
+  height: 3px;
+  background: rgba(242, 239, 233, 0.16);
+  overflow: hidden;
+}
+
+.quay-trace__fill {
+  height: 100%;
+  width: 100%;
+  background: var(--signal-bright);
+  transform-origin: left center;
+  transform: scaleX(var(--peak-p, 0));
+}
+
+.quay-trace__readout {
+  text-align: right;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #f6f3ee;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.quay-trace__readout span {
+  display: block;
+  color: var(--ink-tinted-soft);
+  font-size: 0.66rem;
+}
+
+/* ==========================================================================
+   BEAT 5: HORIZONTAL PAN FOLIO RAIL (4 SUBPAGES — ZERO 2x2 CARD GRID!)
+   Vertical scroll translates smoothly into horizontal rail travel on desktop,
+   native touch snap on mobile & reduced-motion.
+   ========================================================================== */
+.folio-pan {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  height: 320vh;
+}
+
+.folio-pan__sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4.6rem, 7.5vh, 5.8rem) 0 clamp(2rem, 4vh, 3rem);
+}
+
+.folio-pan__track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.5rem, 2.8vw, 2.6rem);
+  padding-inline: var(--sc-gutter);
+  width: max-content;
+  transform: translate3d(calc(var(--pan-x, 0px) * -1), 0, 0);
+}
+
+/* Intro plate inside rail (per scroll-craft devices.md §3: more rail = healthy overflow!) */
+.folio-intro {
+  width: clamp(270px, 27vw, 390px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-right: 1px solid var(--line);
+}
+
+.folio-intro h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3vw, 2.85rem);
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.folio-intro p {
+  margin: 1rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--paper-tinted-soft);
+  max-width: 34ch;
+}
+
+.folio-intro__foot {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-tinted-soft);
+}
+
+/* Individual museum/technical folio plate */
+.folio-plate {
+  width: clamp(320px, 34vw, 490px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 180ms var(--ease-out-expo);
+}
+
+.folio-plate__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--stone);
+  border-radius: 2px;
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+}
+
+.folio-plate__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-out-expo);
+}
+
+.folio-plate__media--schematic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.5rem;
+  background: #ece7de;
+  color: var(--ink);
+}
+
+.folio-plate__media--schematic svg {
+  width: 68%;
+  max-width: 240px;
+  height: auto;
+}
+
+.folio-plate__media--schematic span {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-tinted-soft);
+}
+
+.folio-plate__tag {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.45rem;
+  background: rgba(13, 18, 23, 0.74);
+  color: var(--paper);
+  border-radius: 2px;
+}
+
+.folio-plate__head {
+  margin-top: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.folio-plate__head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.folio-plate__spec {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-tinted-soft);
+  white-space: nowrap;
+}
+
+.folio-plate__desc {
+  margin: 0.6rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--paper-tinted-soft);
+  max-width: 44ch;
+}
+
+.folio-link {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color 160ms var(--ease-out-expo), text-decoration-color 160ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folio-plate:hover {
+    border-top-color: var(--signal);
+  }
+  .folio-plate:hover .folio-plate__media img {
+    transform: scale(1.035);
+  }
+  .folio-plate:hover .folio-link {
+    color: var(--signal);
+    text-decoration-color: var(--signal);
+  }
+}
+
+/* Closing anchor tile inside horizontal rail */
+.folio-end {
+  width: clamp(240px, 22vw, 310px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--line);
+}
+
+.folio-end p {
+  margin: 0 0 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--paper-tinted-soft);
+}
+
+/* ==========================================================================
+   BEAT 6: RESOLVED INDUSTRIAL CLOSE (HOLDS & RESOLVES CLEANLY)
+   ========================================================================== */
+.resolve-close {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(5.5rem, 13vh, 9.5rem) 0 clamp(4.5rem, 10vh, 7.5rem);
+  border-top: 1px solid rgba(242, 239, 233, 0.12);
+  overflow: hidden;
+}
+
+.resolve-close__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.resolve-close__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #f6f3ee;
+  max-width: 18ch;
+}
+
+.resolve-close__sub {
+  margin: 1.15rem 0 0;
+  max-width: 48ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: var(--ink-tinted-soft);
+}
+
+.resolve-close__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.resolve-close__secondary {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-tinted-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 239, 233, 0.28);
+  text-underline-offset: 5px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 160ms var(--ease-out-expo), text-decoration-color 160ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .resolve-close__secondary:hover {
+    color: #ffffff;
+    text-decoration-color: var(--signal-bright);
+  }
+}
+
+/* ==========================================================================
+   MOBILE ART DIRECTION (<= 900px) — DESIGNED SEPARATELY, ZERO OVERFLOW
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero-depth {
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .hero-depth__sticky {
+    position: relative;
+    height: calc(100dvh - 210px);
+    min-height: 490px;
+  }
+
+  .hero-plane img {
+    object-position: 68% 45%;
+  }
+
+  .hero-depth__backdrop-type {
+    padding-top: 1.6rem;
+  }
+
+  .hero-depth__monolith {
+    font-size: clamp(2.45rem, 11.8vw, 3.8rem);
+  }
+
+  .hero-depth__hud {
+    padding-bottom: 1.35rem;
+  }
+
+  .hero-depth__h1 {
+    font-size: clamp(1.52rem, 6.4vw, 2.05rem);
+  }
+
+  .hero-depth__sub {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .hero-depth__actions {
+    margin-top: 1rem;
+    gap: 0.6rem;
+  }
+
+  body.is-home .hero-depth__actions .btn-ghost {
+    display: none;
+  }
+
+  .hero-depth__note {
+    display: none;
+  }
+
+  .hero-scrim-lead {
+    background:
+      linear-gradient(180deg, rgba(13, 18, 23, 0.25) 0%, rgba(13, 18, 23, 0.04) 24%, rgba(13, 18, 23, 0.84) 60%, rgba(13, 18, 23, 0.98) 100%);
+  }
+
+  /* Split Stage switches to crisp stacked comparison on phones */
+  .split-stage {
+    height: auto;
+  }
+
+  .split-stage__sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    display: block;
+  }
+
+  .split-half {
+    position: relative;
+    inset: auto;
+    padding: 3.4rem var(--sc-gutter);
+    clip-path: none !important;
+  }
+
+  .split-divider,
+  .split-resolve-lead {
+    display: none;
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .split-col--right {
+    grid-column: 1;
+  }
+
+  .split-col__resolve {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Peak stage compact blueprint HUD cleanly above mobile sticky bar */
+  .harbor-peak {
+    height: 280vh;
+  }
+
+  .harbor-peak__overlay {
+    padding: 4.6rem 0 4.6rem;
+  }
+
+  .peak-beats {
+    min-height: 14.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .quay-trace {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    padding-top: 0.7rem;
+  }
+
+  .quay-trace__blueprint {
+    display: none;
+  }
+
+  .quay-trace__stations {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.55rem;
+  }
+
+  .quay-station {
+    font-size: 0;
+    min-height: 24px;
+    padding: 0.2rem 0;
+  }
+
+  .quay-station.is-stamped:last-of-type,
+  .quay-station.is-current-mobile {
+    font-size: 0.66rem;
+  }
+
+  .quay-station__dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  /* Horizontal Pan Rail becomes native touch-snap horizontal rail on mobile */
+  .folio-pan {
+    height: auto;
+    padding: 3.8rem 0;
+  }
+
+  .folio-pan__sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .folio-pan__track {
+    transform: none !important;
+    padding-bottom: 0.5rem;
+  }
+
+  .folio-intro,
+  .folio-plate,
+  .folio-end {
+    scroll-snap-align: start;
+    width: min(84vw, 340px);
+  }
+
+  .resolve-close__grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.is-home .footer {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Reduced motion keeps all content reachable and crisp */
+@media (prefers-reduced-motion: reduce) {
+  .hero-depth {
+    height: 100dvh;
+  }
+  .hero-plane--sky,
+  .hero-plane--fg,
+  .hero-depth__backdrop-type,
+  .hero-depth__content {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .beat-pause__rule {
+    transform: scaleX(1);
+  }
+  .beat-pause__note {
+    opacity: 1;
+    transform: none;
+  }
+}
