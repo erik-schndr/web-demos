@@ -346,13 +346,15 @@ body.is-home .marquee__track {
   gap: 2rem;
   padding-right: 2rem;
   flex-shrink: 0;
+  min-width: max-content;
+  width: max-content;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
-  animation: home-marquee 26s linear infinite;
+  animation: home-marquee 42s linear infinite;
 }
 
 @keyframes home-marquee {
@@ -362,7 +364,7 @@ body.is-home .marquee__track {
 
 @media (prefers-reduced-motion: reduce) {
   body.is-home .marquee__track {
-    animation-duration: 54s;
+    animation-duration: 84s;
   }
 }
 
